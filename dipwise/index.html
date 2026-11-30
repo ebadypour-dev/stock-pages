@@ -14,7 +14,7 @@ h3{font-size:14px;margin:16px 0 6px}
 .row{display:flex;align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}.row+.row{border-top:1px solid var(--bd)}
 .word{font-weight:700;font-size:16px;min-width:90px}
 .row input{font-size:16px;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:200px}
-.send{font:inherit;font-weight:700;padding:9px 18px;border-radius:8px;border:0;background:#1D9E75;color:#fff;cursor:pointer}
+.send{position:relative;font:inherit;font-weight:700;padding:9px 18px;border-radius:8px;border:0;background:#1D9E75;color:#fff;cursor:pointer}
 .hint{color:var(--mu);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .btn{position:relative;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit}
@@ -22,6 +22,7 @@ h3{font-size:14px;margin:16px 0 6px}
 .btn.done,.send.done{padding-right:38px}.btn.done::after,.send.done::after{content:"✓";position:absolute;right:12px;top:50%;margin-top:-12px;font:800 20px/24px Segoe UI,Arial;color:#1e8e3e}
 .btn.fail,.send.fail{padding-right:38px}.btn.fail::after,.send.fail::after{content:"✗";position:absolute;right:12px;top:50%;margin-top:-12px;font:800 20px/24px Segoe UI,Arial;color:#d93025}
 @keyframes dwspin{to{transform:rotate(360deg)}}
+.tmr{font:700 13px/1 Consolas,monospace;margin-left:8px;opacity:.9}.btn .tmr{display:inline-block;margin:4px 0 0}
 .btn:hover{border-color:var(--c)}.btn b{display:block;font-size:15px}.btn small{color:var(--mu);font-size:12px}
 .btn i.free{background:#E1F5EE;color:#085041}.btn i{position:absolute;top:7px;right:8px;font-style:normal;font-size:10px;background:#FCEBEB;color:#791F1F;padding:1px 6px;border-radius:6px}
 .list{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 12px 12px 32px;columns:2;font-size:14px;margin:10px 0}
@@ -73,22 +74,27 @@ function say(word,err){
 // his ask 2026-11-27: the pressed button shows a turning circle until the answer comes, then a green tick
 const pend=[];
 function mark(b,k){if(!b)return;b.classList.remove('wait','done','fail');if(k)b.classList.add(k)}
+// his ask 2026-11-30: beside the turning circle a clock of how long he has waited (0:01, 0:02 ... 1:05); it stops at the tick
+function clock(b,on){if(!b)return;clearInterval(b._iv);let t=b.querySelector('.tmr');
+ if(on===null){if(t)t.remove();return}if(!on)return;
+ if(!t){t=document.createElement('span');t.className='tmr';b.appendChild(t)}const st=Date.now();
+ const tick=()=>{const s=Math.floor((Date.now()-st)/1000);t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};tick();b._iv=setInterval(tick,1000)}
 // 2026-11-27: the tick comes only when THIS button's own answer came (its words in the answer's title), never for another alert
 function fits(w,m){const t=String(m.title||'').toUpperCase();const ws=String(w||'').toUpperCase().split(/\s+/).filter(x=>x.length>=3);return ws.length>0&&ws.every(x=>t.includes(x))}
 function finish(m){const t=m.time*1000;const i=pend.findIndex(p=>t>=p.t&&fits(p.w,m));if(i<0)return;const p=pend.splice(i,1)[0];clearTimeout(p.to);
- mark(p.b,String(m.title||'').toUpperCase().startsWith('COULD NOT DO')?'fail':'done')}
+ clock(p.b,false);mark(p.b,String(m.title||'').toUpperCase().startsWith('COULD NOT DO')?'fail':'done')}
 function go(word,cost,btn){
  if(!TOPIC){say('','Locked: type your password first.');return}
  if(cost&&!confirm('"'+word+'" costs '+cost+' of API money. Send it?'))return;
  say(word);
  if(btn){const old=pend.findIndex(p=>p.b===btn);if(old>=0){clearTimeout(pend[old].to);pend.splice(old,1)}
-  mark(btn,'wait');const p={b:btn,w:word,t:Date.now()-5000};p.to=setTimeout(()=>{const i=pend.indexOf(p);if(i>=0)pend.splice(i,1);mark(btn,'')},10*60000);pend.push(p)}
+  mark(btn,'wait');clock(btn,null);clock(btn,true);const p={b:btn,w:word,t:Date.now()-5000};p.to=setTimeout(()=>{const i=pend.indexOf(p);if(i>=0)pend.splice(i,1);mark(btn,'');clock(btn,null)},10*60000);pend.push(p)}
  fetch('https://ntfy.sh/'+TOPIC+'-cmd',{method:'POST',body:word}).then(r=>{
   if(!r.ok)throw new Error('ntfy '+r.status);
   bar.className='';bar.innerHTML='<b>Sent: "'+esc(word)+'".</b> Your bot picks it up within 2 minutes.'+
    '<br><span class="mu">The answer comes in about 2 to 5 minutes: here under Answers, on your phone and in Telegram.</span>';
  }).catch(e=>{say('','Not sent: no internet or ntfy did not answer. Try again, or write "'+word+'" in Telegram.');
-  const i=pend.findIndex(p=>p.b===btn);if(i>=0){clearTimeout(pend[i].to);pend.splice(i,1)}mark(btn,'')});
+  const i=pend.findIndex(p=>p.b===btn);if(i>=0){clearTimeout(pend[i].to);pend.splice(i,1)}mark(btn,'');clock(btn,null)});
 }
 const seen=new Set(),KEEP=20*60000,PUSH_KEY="BGPJI89WkOo0HjNrDKBsmRBeRs1kdRh7J5YUuzTkGttl8pKq0HVdJVXNP3K2MLQw3dDPl7YGsEEU0g7mqm6dc58";
 // his ask 2026-11-27: while DipWise is open (even in the background) each NEW bot message plays a short chime and shows a small
