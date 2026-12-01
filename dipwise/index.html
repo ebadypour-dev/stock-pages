@@ -271,7 +271,7 @@ document.querySelectorAll('.lst').forEach(b=>b.onclick=()=>{const l=document.get
 document.querySelectorAll('.send').forEach(b=>b.onclick=()=>{
  const box=document.querySelector('input[data-w="'+b.dataset.w+'"]'),s=box.value.trim();
  if(!s){say('', 'Type a stock name first, next to "'+b.dataset.w+'". Nothing was sent.');box.focus();return}
- go(b.dataset.w+' '+s.toLowerCase(),b.dataset.cost,b);box.value='';   // 2026-12-01: the box is emptied after sending (an old MSFT stayed)
+ go(b.dataset.w+' '+s.toLowerCase(),b.dataset.cost,b);   // the stock stays in the box while he waits (emptying it at once looked like nothing was sent)
 });
 window.addEventListener('pageshow',()=>document.querySelectorAll('.row input').forEach(i=>i.value=''));   // never an old stock left from last time
 document.querySelectorAll('.row input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')i.parentNode.querySelector('.send').click()});
