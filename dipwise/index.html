@@ -44,7 +44,13 @@ h3{font-size:14px;margin:16px 0 6px}
 <span class="off" id="live">Connecting...</span></header>
 <main>
 <a id="morning-pin" class="mpin" target="_blank" style="display:none"></a>
-<button id="today-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#3b4a5c;position:relative"><span id="today-day"></span> · 📋 today's messages<span id="today-n" class="tn" style="display:none"></span></button><div id="today-list"></div>
+<button id="today-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#3b4a5c;position:relative"><span id="today-day"></span> · 📋 today's messages<span id="today-n" class="tn" style="display:none"></span></button><div id="today-list"></div><button id="sug-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#7F5A00;position:relative">💡 پیشنهادهای ربات · Bot suggestions<span id="sug-n" class="tn" style="display:none"></span></button>
+<div id="sug-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div>
+<style>.sg{border:1px solid var(--bd);border-left:6px solid #1D9E75;border-radius:10px;padding:10px 12px;margin:8px 0}.sg.rm{border-left-color:#E24B4A}
+.sg.dr{border-left-color:#BA7517}.sg.st{border-left-color:#7F77DD}.sg.old{opacity:.7;border-left-color:#888}.sg b{font-size:16px}.sg p{margin:4px 0;font-size:14px}
+.sg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sg button,.sg a.ln{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;text-decoration:none}
+.sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
+#sug-box h3{margin:12px 0 4px}</style>
 <h2>Market now</h2><div class="mkt"><a id="vix-now" class="vixl" href="https://finance.yahoo.com/quote/%5EVIX/" target="_blank">VIX ...</a><div class="mk-sc"><div id="mk-all"></div></div><a class="cn" href="https://www.cnbc.com/markets/pre-markets/" target="_blank">Open CNBC pre-markets</a></div><h2>Answers</h2><p class="sub">Newest on top. The same answers also come to your phone and Telegram.</p>
 <div id="feed"><p class="mu" id="empty">No answers yet. Press a button below.</p></div>
 <h2>1. Type a stock, then press Send</h2><p class="sub">Only these 3 need a stock name.</p>
@@ -161,6 +167,45 @@ let saved=null;try{saved=localStorage.getItem('dw-key')}catch(x){}
 if(saved)openWith(saved).then(opened).catch(()=>{try{localStorage.removeItem('dw-key')}catch(x){}});
 document.getElementById('lf').onsubmit=e=>{e.preventDefault();const pw=document.getElementById('pw').value,er=document.getElementById('lerr');
  er.textContent='Opening...';openWith(pw).then(t=>{try{localStorage.setItem('dw-key',pw)}catch(x){}opened(t)}).catch(()=>{er.textContent='Wrong password. Try again.'})};
+
+const SUG_URL='https://ebadypour-dev.github.io/stock-pages/suggestions.json';
+const SUG_FA={'add':'➕ اضافه به لیست','remove':'➖ بیرون از لیست','unlist':'➖ بیرون از لیست (قبلاً به پیشنهاد من اضافه کردی)','drop':'🗑 برداشتن پیشنهاد قبلی از جعبه'};
+const SUG_OK={'add':'Add','remove':'OK, remove from List 1','unlist':'OK, remove from List 1','drop':'OK, take it out of the box'};
+let SUG=null;
+function sAsk(word,msg,b){if(!confirm('Are you sure?\n'+msg))return;go(word,'',b)}
+function sCard(it,old){const d=document.createElement('div');const k=it.kind||'';
+ d.className='sg '+(old?'old':it.no?'st':k==='add'?'':k==='drop'?'dr':'rm');
+ const t=it.no?('پیشنهاد '+it.no+' · '+esc(it.area||'')+' — '+esc(it.title||'')):(esc(SUG_FA[k]||k)+': '+esc(String(it.sym||'').split(':').pop())+' · '+esc(it.name||''));
+ d.innerHTML='<b>'+t+'</b><p class="mu">'+esc(it.date||'')+(it.price?' · price '+esc(it.price)+' '+esc(it.currency||''):'')+(old?' · '+esc(it.how||'')+' '+esc(it.removed||''):'')+'</p>'+
+  (it.why?'<p>'+esc([].concat(it.why).join('; '))+'</p>':'')+(it.news&&it.news.text?'<p>News ('+esc(it.news.verdict)+'): '+esc(it.news.text)+'</p>':'')+
+  (it.text?'<pre style="white-space:pre-wrap;font:13px system-ui">'+esc(it.text)+'</pre>':'');
+ const bt=document.createElement('div');bt.className='bt';d.appendChild(bt);
+ if(it.link){const a=document.createElement('a');a.className='ln';a.href=it.link;a.target='_blank';a.textContent=it.no?'Open / explain':'Open the check';bt.appendChild(a)}
+ if(old)return d;
+ const id=it.no?String(it.no):String(it.sym),name=it.no?('suggestion '+it.no):String(it.sym).split(':').pop();
+ const ok=document.createElement('button');ok.className='ok';
+ if(!it.no&&k==='add'){ok.textContent='Add';ok.onclick=()=>sAsk('add '+it.sym,'Add '+name+' to List 1?',ok)}
+ else{ok.textContent=it.no?'OK':SUG_OK[k]||'OK';ok.onclick=()=>sAsk('suggestion ok '+id,'OK for '+name+'?',ok)}
+ const no=document.createElement('button');no.className='no';no.textContent=k==='drop'?'No, keep it':'Reject';no.onclick=()=>sAsk('suggestion reject '+id,'Reject '+name+'?',no);
+ bt.appendChild(ok);bt.appendChild(no);return d}
+function sDraw(){const box=document.getElementById('sug-box');box.innerHTML='';const j=SUG||{stocks:[],strategy:[],removed:[]};
+ const parts=[['سهم‌ها · Stocks',j.stocks||[],0],['استراتژی · Strategy',(j.strategy||[]).slice().sort((a,b)=>a.no-b.no),0],['پیشنهادهای حذف‌شده · Removed suggestions',j.removed||[],1]];
+ parts.forEach(([h,arr,old])=>{const e=document.createElement('h3');e.textContent=h+' ('+arr.length+')';box.appendChild(e);
+  if(!arr.length){const p=document.createElement('p');p.className='mu';p.textContent='Nothing here.';box.appendChild(p)}
+  arr.forEach(it=>box.appendChild(sCard(it,old)))});
+ if((j.stocks||[]).length+(j.strategy||[]).length){const a=document.createElement('button');a.className='no';
+  a.style.cssText='font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#E24B4A;color:#fff;margin:8px 0';
+  a.textContent='Reject all';a.onclick=()=>sAsk('suggestion reject all','Reject ALL suggestions? (They move to Removed suggestions.)',a);box.appendChild(a)}
+ const p=document.createElement('p');p.className='mu';p.textContent='Updated by the bot: '+(j.updated||'never');box.appendChild(p)}
+function sLoad(){fetch(SUG_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SUG=j;
+ const n=(j.stocks||[]).length+(j.strategy||[]).length,c=document.getElementById('sug-n');c.textContent=n;c.style.display=n?'':'none';
+ if(!document.getElementById('sug-box').hidden)sDraw()}).catch(()=>{})}
+document.getElementById('sug-btn').onclick=()=>{const b=document.getElementById('sug-box');b.hidden=!b.hidden;if(!b.hidden)sDraw()};
+sLoad();setInterval(sLoad,120000);
+(function(){const a=new URLSearchParams(location.search).get('add');if(!a)return;let n=0;
+ const iv=setInterval(()=>{if(++n>600){clearInterval(iv);return}if(!TOPIC)return;clearInterval(iv);
+  history.replaceState(null,'',location.pathname);sAsk('add '+a,'Add '+a.split(':').pop()+' to List 1?',null)},500)})();
+
 document.querySelectorAll('.btn:not(.lst)').forEach(b=>b.onclick=()=>go(b.dataset.w,b.dataset.cost,b));
 document.querySelectorAll('.lst').forEach(b=>b.onclick=()=>{const l=document.getElementById('l-'+b.dataset.l);l.hidden=!l.hidden;
  bar.className='';bar.innerHTML='<b>'+(l.hidden?'List closed.':'The list of "'+b.dataset.l+'" is open above.')+'</b><br><span class="mu">Free. Nothing is sent.</span>'});
