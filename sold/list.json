@@ -5,5 +5,12 @@
   "account": "TFSA",
   "profit": 162.43999999999983,
   "url": "https://ebadypour-dev.github.io/stock-pages/sold/e3b3fe6dc939bcf0c719.html"
+ },
+ {
+  "symbol": "NYSE:HBM",
+  "sold_at": "2026-12-01T09:53",
+  "account": "USD Non-register",
+  "profit": 13.137800000000048,
+  "url": "https://ebadypour-dev.github.io/stock-pages/sold/5c6a08ba934687340b8a.html"
  }
 ]
