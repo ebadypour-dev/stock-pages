@@ -12,5 +12,12 @@
   "account": "USD Non-register",
   "profit": 13.137800000000048,
   "url": "https://ebadypour-dev.github.io/stock-pages/sold/5c6a08ba934687340b8a.html"
+ },
+ {
+  "symbol": "NEO:GOOG",
+  "sold_at": "2026-12-01T15:55",
+  "account": "TFSA 60K",
+  "profit": 783.8500000000008,
+  "url": "https://ebadypour-dev.github.io/stock-pages/sold/40559d4a560aa0fdd3df.html"
  }
 ]
