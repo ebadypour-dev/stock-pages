@@ -381,7 +381,7 @@ function sCard(it,old){const d=document.createElement('div');const k=it.kind||''
   (it.text?'<pre style="white-space:pre-wrap;font:13px system-ui">'+esc(it.text)+'</pre>':'');
  const bt=document.createElement('div');bt.className='bt';d.appendChild(bt);
  if(it.link){const a=document.createElement('a');a.className='ln';a.href=it.link;a.target='_blank';a.textContent=it.no?'Open / explain':'Open the check';bt.appendChild(a)}
- if(old)return d;
+ if(old||it.no)return d;   // his order 2026-12-02: strategy cards have NO OK / Reject: explain in the chat, then it leaves when done
  const id=it.no?String(it.no):String(it.sym),name=it.no?('suggestion '+it.no):String(it.sym).split(':').pop();
  const ok=document.createElement('button');ok.className='ok';
  if(!it.no&&k==='add'){ok.textContent='Add';ok.onclick=()=>sAsk('add '+it.sym,'Add '+name+' to List 1?',ok)}
@@ -393,9 +393,9 @@ function sDraw(){const box=document.getElementById('sug-box');box.innerHTML='';c
  parts.forEach(([h,arr,old])=>{const e=document.createElement('h3');e.textContent=h+' ('+arr.length+')';box.appendChild(e);
   if(!arr.length){const p=document.createElement('p');p.className='mu';p.textContent='Nothing here.';box.appendChild(p)}
   arr.forEach(it=>box.appendChild(sCard(it,old)))});
- if((j.stocks||[]).length+(j.strategy||[]).length){const a=document.createElement('button');a.className='no';
+ if((j.stocks||[]).length){const a=document.createElement('button');a.className='no';
   a.style.cssText='font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#E24B4A;color:#fff;margin:8px 0';
-  a.textContent='Reject all';a.onclick=()=>sAsk('suggestion reject all','Reject ALL suggestions? (They move to Removed suggestions.)',a);box.appendChild(a)}
+  a.textContent='Reject all stocks';a.onclick=()=>sAsk('suggestion reject all','Reject ALL stock suggestions? (Strategy ones stay until done.)',a);box.appendChild(a)}
  const p=document.createElement('p');p.className='mu';p.textContent='Updated by the bot: '+(j.updated||'never');box.appendChild(p)}
 // his ask 2026-12-02: the red number counts ONLY suggestions he has not looked at yet; opening the box marks them seen
 function sKey(it){return (it.no?'n'+it.no:'s'+it.sym)+'|'+(it.kind||'')+'|'+(it.date||'')}
