@@ -19,5 +19,12 @@
   "account": "TFSA 60K",
   "profit": 783.8500000000008,
   "url": "https://ebadypour-dev.github.io/stock-pages/sold/40559d4a560aa0fdd3df.html"
+ },
+ {
+  "symbol": "TSX:PBH",
+  "sold_at": "2026-12-03T13:35",
+  "account": "TFSA",
+  "profit": -5.0,
+  "url": "https://ebadypour-dev.github.io/stock-pages/sold/53121634e021eedf256c.html"
  }
 ]
