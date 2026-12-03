@@ -148,7 +148,8 @@ h3{font-size:14px;margin:16px 0 6px}
 • 📊 Earnings report card: every earnings alert (the result and the after-call message) is saved for the company (old ones too); see it in the company ▼.
 • The strategy and the news judge now also read each company&#x27;s trading notes, risks, recent changes and last earnings.
 • Company learning (no AI): monthly check of what each stock really moves with, 20-year earnings drop / bounce history, and a company risk score 0-100 given to the buy/sell AI.
-• Your ideas (risk % moving the limits, &#x27;good report, drop, bounce&#x27;, every buy ready to sell, tests per stock type) saved in docs/company-learning-plan.md and the 💡 box; nothing switches on without your yes."><b>🔄 update now</b><small>همه‌چیز به‌روز · everything up to date</small><span class="newdoc">● new help · راهنمای تازه</span><i class=free>free</i></button></div>
+• Your ideas (risk % moving the limits, &#x27;good report, drop, bounce&#x27;, every buy ready to sell, tests per stock type) saved in docs/company-learning-plan.md and the 💡 box; nothing switches on without your yes.
+• NEW 📅 Calendar in DipWise: every earnings, US/Canada economy number, holiday, options day, dividend and your reminders, with exact times, ON/OFF + cost, 2 notifications, and EN/FA explanations you can listen to or share."><b>🔄 update now</b><small>همه‌چیز به‌روز · everything up to date</small><span class="newdoc">● new help · راهنمای تازه</span><i class=free>free</i></button></div>
 <ul class="list" id="l-help" hidden><li><b>check my</b> One stock I own</li><li><b>deep check</b> Is this stock a good buy now? (all AI steps with Opus)</li><li><b>add</b> Put a stock on List 1</li><li><b>morning report</b> The whole report, everything</li><li><b>my holdings</b> All my holdings</li><li><b>day report</b> Wealthsimple Day Report: what I sold and bought today, money in, money back, profit</li><li><b>parts</b> the 31 parts below</li><li style='list-style:none;margin-top:10px'><b>💵 خرج هوش مصنوعی · AI costs</b> (as of Dec 1 2026)</li><li dir='rtl'>خرج ربات در ماه (دلار آمریکا، بدون مالیات؛ با مالیات حدود ۱۵٪ بیشتر). فرق فقط در مدلِ قضاوت خبرهاست:</li><li dir='rtl'><b>Haiku</b> (الان): قضاوت خبر حدود ۰.۵ · کل ربات حدود <b>۶</b> دلار</li><li dir='rtl'><b>Sonnet</b>: قضاوت خبر حدود ۱۰.۵ · کل ربات حدود <b>۱۶</b> دلار</li><li dir='rtl'><b>Opus</b>: قضاوت خبر حدود ۲۶ · کل ربات حدود <b>۳۲</b> دلار</li><li dir='rtl'>حدود ۹۸٪ خرج خودکار است (بیشترش نظر Claude روی هشدارها و سفارش‌ها در طول روز). کارهایی که خودت می‌خواهی حدود ۲۲ سنت در ماه. جمینای رایگان است.</li><li>Bot AI cost per month (USD, before ~15% tax); only the news-judging model changes it: <b>Haiku</b> (now) ~0.5 news, ~<b>6</b> total · <b>Sonnet</b> ~10.5 news, ~<b>16</b> total · <b>Opus</b> ~26 news, ~<b>32</b> total. About 98% is automatic; your own commands ~0.22. Gemini is free.</li>
 <li style='list-style:none;margin-top:10px'><b>🧠 روانشناسی · Psychology — وقتی می‌ترسی، قدم‌به‌قدم</b></li>
 <li dir='rtl'>۱) در DipWise پایین برو تا بخش <b>«🧠 روانشناسی · Psychology»</b>. ۲) دکمهٔ بالایی <b>«قبل از معامله · Before a trade»</b> را بزن. ۳) اسم سهم را بنویس (مثلاً goog)، به سؤال‌های کوتاه جواب بده، بفرست. ۴) چند دقیقه بعد جواب در بخش <b>Answers</b> همین صفحه و به‌صورت پیام روی گوشی می‌آید؛ روی <b>Open the page</b> بزن. ۵) در صفحهٔ باز شده، <b>بالاتر از همه</b>: نمودار امروز (آبی = قیمت، خاکستری = Nasdaq، خط‌چین سبز = limit فروش تو، خط‌چین خاکستری = قیمت خریدت)، زیرش کادر آبی <b>«🔴 زنده · الان»</b> (الان در برابر ۱، ۲، ۳ ساعت پیش، جهت، Nasdaq کنارش، فاصله تا limit، سود)، بعد عقربهٔ سبز/زرد/قرمز. رایگان، فقط همان یک سهم.</li>
@@ -242,7 +243,30 @@ h3{font-size:14px;margin:16px 0 6px}
 .sg.dr{border-left-color:#BA7517}.sg.st{border-left-color:#7F77DD}.sg.old{opacity:.7;border-left-color:#888}.sg b{font-size:16px}.sg p{margin:4px 0;font-size:14px}
 .sg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sg button,.sg a.ln{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;text-decoration:none}
 .sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
-#sug-box h3{margin:12px 0 4px}</style>
+#sug-box h3{margin:12px 0 4px}</style><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span></button>
+<div id="cal-box" hidden></div>
+<style>
+#cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:6px 0 10px}
+#cal-box .cf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#cal-box .cf button{font:inherit;font-size:13px;padding:6px 10px;border-radius:16px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+#cal-box .cf button.on{background:#185FA5;color:#fff;border-color:#185FA5}
+#cal-box h3{margin:14px 0 4px;font-size:15px;border-bottom:1px solid var(--bd);padding-bottom:3px}
+.ce{border:1px solid var(--bd);border-left:6px solid #888;border-radius:10px;padding:8px 10px;margin:6px 0}
+.ce.k-earnings{border-left-color:#7F77DD}.ce.k-economy{border-left-color:#185FA5}.ce.k-economy.big{border-left-color:#E24B4A}
+.ce.k-holiday{border-left-color:#BA7517}.ce.k-dividend{border-left-color:#1D9E75}.ce.k-reminder{border-left-color:#D4537E}.ce.k-market{border-left-color:#5F5E5A}
+.ce.off{opacity:.62}.ce .t1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ce .tm{font-weight:700;white-space:nowrap}
+.ce .tm.no{color:#E24B4A}.ce .ti{font-weight:700}.ce .bg{background:#E24B4A;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
+.ce .t2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.ce .cost{color:var(--mu)}.ce .sw{font:inherit;font-weight:700;font-size:13px;padding:5px 12px;border-radius:14px;border:0;cursor:pointer;color:#fff;background:#1D9E75}
+.ce .sw.is-off{background:#888}.ce .rm{font:inherit;font-size:13px;padding:5px 10px;border-radius:14px;border:0;cursor:pointer;background:#E24B4A;color:#fff}
+.ce details{margin-top:6px}.ce summary{cursor:pointer;font-weight:700;color:#185FA5;font-size:14px}
+.ce .ex{font-size:14px;line-height:1.55;margin-top:6px}.ce .ex h4{margin:10px 0 2px;font-size:14px}.ce .ex p{margin:3px 0}
+.ce .ex .fa{direction:rtl;text-align:right;font-family:Tahoma,'Segoe UI',sans-serif;border-top:1px dashed var(--bd);margin-top:10px;padding-top:6px}
+.ce .ex ul{margin:3px 0;padding-left:20px}.ce .ex .fa ul{padding-left:0;padding-right:20px}
+.ce .ab{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ce .ab button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;border:0;cursor:pointer;background:#3b4a5c;color:#fff}
+#cal-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;padding:8px;border:1px dashed var(--bd);border-radius:10px}
+#cal-add input{font:inherit;font-size:15px;padding:7px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+#cal-add input[type=text]{flex:1;min-width:160px}#cal-add button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#D4537E;color:#fff;cursor:pointer}
+</style>
 <h2>Market now</h2><div class="mkt"><a id="vix-now" class="vixl" href="https://finance.yahoo.com/quote/%5EVIX/" target="_blank">VIX ...</a><div class="mk-sc"><div id="mk-all"></div></div><a class="cn" href="https://www.cnbc.com/markets/pre-markets/" target="_blank">Open CNBC pre-markets</a></div><div id="feed" hidden><p class="mu" id="empty">No answers yet. Press a button below.</p></div>
 <h2>1. Type a stock, then press Send</h2><p class="sub">Only these 3 need a stock name.</p>
 <div class="typed"><div class="row"><span class="word">check my</span><input placeholder="type a stock" data-w="check my" autocomplete="off" autocorrect="off" spellcheck="false" list="dw-stocks"><button class="send" data-w="check my" data-cost="">Send</button><span class="hint">One stock I own · free</span></div><div class="row"><span class="word">deep check</span><input placeholder="type a stock" data-w="deep check" autocomplete="off" autocorrect="off" spellcheck="false" list="dw-stocks"><button class="send" data-w="deep check" data-cost="about 3 cents">Send</button><span class="hint">Is this stock a good buy now? (all AI steps with Opus) · <b>about 3 cents</b></span></div><div class="row"><span class="word">add</span><input placeholder="type a stock" data-w="add" autocomplete="off" autocorrect="off" spellcheck="false" list="dw-stocks"><button class="send" data-w="add" data-cost="">Send</button><span class="hint">Put a stock on List 1 · free</span></div></div><datalist id="dw-stocks"><option value="AAPL">Apple</option><option value="AC">Air Canada</option><option value="AGI">Alamos Gold</option><option value="AMAT">Applied Materials</option><option value="AMD">AMD</option><option value="AMZN">Amazon</option><option value="ANTH">Anthropic</option><option value="APPS">AppLovin</option><option value="AQN">Algonquin Power &amp; Utilities</option><option value="ASML">ASML</option><option value="ATD">Alimentation Couche-Tard</option><option value="AVGO">Broadcom</option><option value="BMO">Bank of Montreal</option><option value="BN">Brookfield</option><option value="BTE">Baytex Energy</option><option value="CCO">Cameco</option><option value="CDE">Coeur Mining</option><option value="CLS">Celestica</option><option value="CNQ">Canadian Natural Resources</option><option value="CNR">Canadian National Railway</option><option value="COKE">Coca-Cola Consolidated</option><option value="CRM">Salesforce</option><option value="DELL">Dell Technologies</option><option value="DOL">Dollarama</option><option value="ENB">Enbridge</option><option value="FBTC">Fidelity Advantage Bitcoin ETF</option><option value="FTS">Fortis</option><option value="GFL">GFL Environmental</option><option value="GME">GameStop</option><option value="GOOG">Alphabet (Google)</option><option value="HBM">Hudbay Minerals</option><option value="HPS.A">Hammond Power Solutions</option><option value="IFC">Intact Financial</option><option value="INTC">Intel</option><option value="IONQ">IonQ</option><option value="JNJ">Johnson &amp; Johnson</option><option value="JPM">JPMorgan Chase</option><option value="L">Loblaw Companies</option><option value="LLY">Eli Lilly</option><option value="MDA">MDA Space</option><option value="META">Meta Platforms</option><option value="MSFT">Microsoft</option><option value="MU">Micron Technology</option><option value="NFLX">Netflix</option><option value="NVDA">Nvidia</option><option value="OKLO">Oklo</option><option value="PBH">Premium Brands</option><option value="PLTR">Palantir Technologies</option><option value="PNG">Kraken Robotics</option><option value="QCOM">Qualcomm</option><option value="RY">Royal Bank of Canada</option><option value="SHOP">Shopify</option><option value="SMCI">Super Micro Computer</option><option value="SNOW">Snowflake</option><option value="SPCX">SpaceX</option><option value="SU">Suncor Energy</option><option value="TA">TransAlta</option><option value="TD">Toronto-Dominion Bank</option><option value="TSLA">Tesla</option><option value="TXR">Torex Resources</option><option value="VNP">5N Plus</option><option value="WDC">Western Digital</option><option value="WMT">Walmart</option><option value="XBB">iShares Core Canadian Universe Bond Index ETF</option><option value="XNDU">Xanadu Quantum Technologies</option><option value="XRE">iShares S&amp;P/TSX Capped REIT Index ETF</option><option value="ZTL">BMO Long-Term US Treasury Bond ETF</option></datalist>
@@ -424,6 +448,200 @@ sLoad();setInterval(sLoad,120000);
 (function(){const a=new URLSearchParams(location.search).get('add');if(!a)return;let n=0;
  const iv=setInterval(()=>{if(++n>600){clearInterval(iv);return}if(!TOPIC)return;clearInterval(iv);
   history.replaceState(null,'',location.pathname);sAsk('add '+a,'Add '+a.split(':').pop()+' to List 1?',null)},500)})();
+
+// ---------- 📅 DipWise Calendar (his order 2026-12-03) ----------
+const CAL_URL='https://ebadypour-dev.github.io/stock-pages/calendar.json';
+let CPUB=null,CPRIV=null,CLOC={},CF='all';
+try{CPRIV=JSON.parse(localStorage.getItem('dw-cal-priv')||'null');CLOC=JSON.parse(localStorage.getItem('dw-cal-loc')||'{}')}catch(e){}
+const ce=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const FLAG={US:'🇺🇸',CA:'🇨🇦'},ICON={earnings:'📊',economy:'📈',holiday:'🏖',dividend:'💵',reminder:'⏰',market:'📆'};
+const SLOT={before:'before market open',after:'after market close',during:'during market hours'};
+const SLOT_FA={before:'قبل از باز شدن بازار',after:'بعد از بسته شدن بازار',during:'در ساعت بازار'};
+
+// ---- explanations: written once, English + Farsi (free to read) ----
+// mode 'rates' = a HOT result means higher inflation / higher rates; 'growth' = a STRONG result means a stronger economy
+const EX={
+ fed:{mode:'rates',en:['The Fed (US central bank) decides the US interest rate.','The Fed rate is the price of borrowing money in the US. It sets mortgage, loan and bond rates, and every stock in the world feels it.','A HIKE or "no cut when people expected one" = stocks down, mostly tech. A CUT = usually up. The words of the Fed chair at 2:30 PM often move the market more than the decision itself.','2:00 PM decision, 2:30 PM press conference. Prices can jump both ways for 1 to 2 hours: be careful with new buy or sell orders until about 3:30 PM.'],
+  fa:['فدرال رزرو (بانک مرکزی آمریکا) نرخ بهره آمریکا را تعیین می‌کند.','نرخ فدرال قیمت قرض گرفتن پول در آمریکاست. نرخ وام، وام مسکن و اوراق قرضه از آن می‌آید و همه سهم‌های دنیا آن را حس می‌کنند.','افزایش نرخ، یا «کاهش ندادن وقتی همه انتظار داشتند» = افت سهم‌ها، بیشتر فناوری. کاهش نرخ = معمولاً رشد. حرف‌های رئیس فدرال ساعت ۲:۳۰ اغلب از خود تصمیم مهم‌تر است.','ساعت ۲ تصمیم، ۲:۳۰ کنفرانس خبری. قیمت‌ها یکی دو ساعت بالا و پایین می‌پرند: تا حدود ۳:۳۰ با سفارش تازه خرید یا فروش محتاط باش.']},
+ fed_minutes:{mode:'rates',en:['The minutes = the written notes of the Fed\'s last meeting, published 3 weeks later.','They show what Fed members really worried about: inflation or a slowdown. Traders read them for hints about the next rate move.','Notes that sound worried about inflation ("hawkish") = yields up, tech down. Notes that talk about cuts ("dovish") = stocks up.','Out at 2:00 PM. Usually a smaller move than the decision day.'],
+  fa:['صورت‌جلسه = یادداشت‌های نوشته‌شده جلسه قبلی فدرال که ۳ هفته بعد منتشر می‌شود.','نشان می‌دهد اعضای فدرال واقعاً نگران چه بودند: تورم یا کندی اقتصاد. معامله‌گرها دنبال نشانه‌ای از تصمیم بعدی نرخ هستند.','اگر نگران تورم باشند («سخت‌گیر») = بازده اوراق بالا، فناوری پایین. اگر از کاهش نرخ حرف بزنند («ملایم») = سهم‌ها بالا.','ساعت ۲ بعدازظهر منتشر می‌شود. معمولاً اثرش از روز تصمیم کمتر است.']},
+ fed_speech:{mode:'rates',en:['A speech by the head of the Fed.','The Fed chair is the most powerful voice on interest rates. One sentence about inflation or rate cuts can move the whole market in minutes.','Words like "inflation is still too high" = yields up, tech down. "We can cut soon" = stocks up.','The move often starts during the speech and can reverse the same day.'],
+  fa:['سخنرانی رئیس فدرال رزرو.','رئیس فدرال قوی‌ترین صدا درباره نرخ بهره است. یک جمله درباره تورم یا کاهش نرخ می‌تواند در چند دقیقه کل بازار را حرکت دهد.','جمله‌هایی مثل «تورم هنوز بالاست» = بازده اوراق بالا، فناوری پایین. «به‌زودی می‌توانیم نرخ را کم کنیم» = سهم‌ها بالا.','حرکت اغلب در همان زمان سخنرانی شروع می‌شود و ممکن است همان روز برگردد.']},
+ us_cpi:{mode:'rates',en:['CPI = Consumer Price Index: how fast everyday prices (food, rent, gas, cars) are rising in the US. This is inflation.','High inflation means the Fed keeps interest rates high, or raises them. Then the 10-year bond yield goes up, borrowing costs more, and stocks (most of all tech and AI) usually fall. Low inflation = hope for rate cuts = stocks up.','Watch the number against what experts EXPECTED (the forecast), not against zero. "Core CPI" (without food and energy) matters most to the Fed. Even 0.1% above the forecast can drop the Nasdaq 1-3%.','Out at 8:30 AM, before the open. The first minutes after 9:30 can be wild: wait until about 10:00 before new orders.'],
+  fa:['CPI = شاخص قیمت مصرف‌کننده: قیمت چیزهای روزمره (غذا، اجاره، بنزین، ماشین) در آمریکا با چه سرعتی بالا می‌رود. یعنی تورم.','تورم بالا یعنی فدرال نرخ بهره را بالا نگه می‌دارد یا بالاتر می‌برد. بعد بازده اوراق ۱۰ ساله بالا می‌رود، قرض گرفتن گران می‌شود و سهم‌ها (بیشتر از همه فناوری و هوش مصنوعی) معمولاً پایین می‌آیند. تورم پایین = امید به کاهش نرخ = رشد سهم‌ها.','عدد را با پیش‌بینی کارشناسان مقایسه کن، نه با صفر. «تورم هسته» (بدون غذا و انرژی) برای فدرال مهم‌تر است. حتی ۰٫۱٪ بالاتر از پیش‌بینی می‌تواند نزدک را ۱ تا ۳٪ پایین بیاورد.','ساعت ۸:۳۰ صبح، قبل از باز شدن بازار منتشر می‌شود. دقیقه‌های اول بعد از ۹:۳۰ ممکن است شلوغ باشد: تا حدود ۱۰ برای سفارش تازه صبر کن.']},
+ us_ppi:{mode:'rates',en:['PPI = Producer Price Index: the prices companies pay for materials and services. It is "inflation at the factory".','What factories pay today often reaches shop prices (CPI) a few months later. A hot PPI warns that CPI may stay high, so the Fed stays strict.','Compare with the forecast. It usually moves the market less than CPI, but a big surprise can still drop tech.','Out at 8:30 AM, before the open.'],
+  fa:['PPI = شاخص قیمت تولیدکننده: قیمتی که شرکت‌ها برای مواد و خدمات می‌پردازند. یعنی «تورم در کارخانه».','آنچه کارخانه امروز می‌پردازد چند ماه بعد به قیمت فروشگاه (CPI) می‌رسد. PPI داغ هشدار می‌دهد که تورم بالا می‌ماند و فدرال سخت‌گیر می‌ماند.','با پیش‌بینی مقایسه کن. معمولاً اثرش از CPI کمتر است، ولی یک غافلگیری بزرگ هم می‌تواند فناوری را پایین بیاورد.','ساعت ۸:۳۰ صبح، قبل از باز شدن بازار.']},
+ us_pce:{mode:'rates',en:['PCE = Personal Consumption Expenditures price index: the inflation number the Fed itself uses for its 2% target.','Because it is the Fed\'s favourite, a hot PCE makes rate cuts less likely: yields up, tech down. A cool PCE helps stocks.','Look at "core PCE" against the forecast. It is often close to what CPI already showed, so the surprise is usually small.','Out at 8:30 AM, together with personal income and spending.'],
+  fa:['PCE = شاخص قیمت هزینه‌های مصرفی شخصی: همان عدد تورمی که خود فدرال برای هدف ۲٪ از آن استفاده می‌کند.','چون محبوب فدرال است، PCE داغ احتمال کاهش نرخ را کم می‌کند: بازده اوراق بالا، فناوری پایین. PCE خنک به سهم‌ها کمک می‌کند.','«PCE هسته» را با پیش‌بینی مقایسه کن. معمولاً نزدیک به چیزی است که CPI قبلاً نشان داده، پس غافلگیری کوچک است.','ساعت ۸:۳۰ صبح، همراه درآمد و هزینه مردم منتشر می‌شود.']},
+ us_jobs:{mode:'growth',en:['The US jobs report (Non-Farm Payrolls): how many new jobs the US made last month, and the unemployment rate.','Many jobs = strong economy, but also more spending and inflation, so the Fed may NOT cut rates. Too few jobs = fear of a recession. The market likes a number "not too hot, not too cold".','Compare new jobs and wages with the forecast. A very hot number can drop tech (yields up); a very weak one can drop banks and miners (recession fear).','First Friday of the month, 8:30 AM, before the open. One of the biggest market days of the month.'],
+  fa:['گزارش اشتغال آمریکا (Non-Farm Payrolls): آمریکا ماه پیش چند شغل تازه ساخت، و نرخ بیکاری.','شغل زیاد = اقتصاد قوی، ولی خرج بیشتر و تورم بیشتر، پس فدرال شاید نرخ را کم نکند. شغل خیلی کم = ترس از رکود. بازار عددی «نه خیلی داغ، نه خیلی سرد» دوست دارد.','شغل تازه و دستمزد را با پیش‌بینی مقایسه کن. عدد خیلی داغ می‌تواند فناوری را پایین بیاورد (بازده اوراق بالا)؛ عدد خیلی ضعیف بانک‌ها و معدنی‌ها را (ترس از رکود).','اولین جمعه ماه، ساعت ۸:۳۰ صبح. یکی از بزرگ‌ترین روزهای بازار در ماه.']},
+ us_claims:{mode:'growth',en:['Weekly jobless claims: how many Americans asked for unemployment money last week.','It is the fastest sign of layoffs. Rising claims = the job market is getting weaker = rate cuts come closer, but also slowdown fear.','Usually a small move, unless the number jumps far from the forecast.','Every Thursday, 8:30 AM.'],
+  fa:['درخواست‌های هفتگی بیمه بیکاری: هفته پیش چند آمریکایی درخواست حقوق بیکاری دادند.','سریع‌ترین نشانه اخراج‌هاست. افزایش درخواست‌ها = بازار کار ضعیف‌تر = کاهش نرخ نزدیک‌تر، ولی ترس از کندی اقتصاد هم هست.','معمولاً اثر کوچکی دارد، مگر اینکه عدد خیلی با پیش‌بینی فرق کند.','هر پنجشنبه، ساعت ۸:۳۰ صبح.']},
+ us_gdp:{mode:'growth',en:['GDP = Gross Domestic Product: how fast the whole US economy grew in the last 3 months.','Strong growth = companies sell more = good for profits. But very strong growth can keep inflation and rates high. Negative growth twice = recession.','Compare with the forecast. Later versions of the same quarter ("second / third estimate") usually move the market less.','Out at 8:30 AM, before the open.'],
+  fa:['GDP = تولید ناخالص داخلی: کل اقتصاد آمریکا در ۳ ماه گذشته چقدر رشد کرد.','رشد قوی = شرکت‌ها بیشتر می‌فروشند = خوب برای سود. ولی رشد خیلی قوی می‌تواند تورم و نرخ بهره را بالا نگه دارد. دو بار رشد منفی = رکود.','با پیش‌بینی مقایسه کن. نسخه‌های بعدی همان فصل («برآورد دوم و سوم») معمولاً اثر کمتری دارند.','ساعت ۸:۳۰ صبح، قبل از باز شدن بازار.']},
+ us_retail:{mode:'growth',en:['US retail sales: how much Americans spent in shops and online last month.','Shoppers are about 70% of the US economy. Strong spending = strong economy, good for stores and banks; but it can also keep inflation up.','Compare with the forecast; "control group" sales matter most.','Out at 8:30 AM, before the open.'],
+  fa:['خرده‌فروشی آمریکا: آمریکایی‌ها ماه پیش در فروشگاه و اینترنت چقدر خرید کردند.','خرید مردم حدود ۷۰٪ اقتصاد آمریکاست. خرید قوی = اقتصاد قوی، خوب برای فروشگاه‌ها و بانک‌ها؛ ولی می‌تواند تورم را هم بالا نگه دارد.','با پیش‌بینی مقایسه کن؛ فروش «گروه کنترل» مهم‌تر است.','ساعت ۸:۳۰ صبح، قبل از باز شدن بازار.']},
+ us_ism:{mode:'growth',en:['ISM survey: purchasing managers say if business is getting better or worse. Above 50 = growing, below 50 = shrinking.','It is an early sign for the economy and for company orders (chips, machines, materials).','Compare with 50 and with the forecast. Usually a smaller move.','Out at 10:00 AM, after the open: prices can move suddenly at 10:00.'],
+  fa:['نظرسنجی ISM: مدیران خرید می‌گویند کسب‌وکار بهتر می‌شود یا بدتر. بالای ۵۰ = رشد، زیر ۵۰ = کوچک شدن.','نشانه زودهنگام اقتصاد و سفارش‌های شرکت‌هاست (چیپ، ماشین‌آلات، مواد).','با ۵۰ و با پیش‌بینی مقایسه کن. معمولاً اثر کمتری دارد.','ساعت ۱۰ صبح، بعد از باز شدن بازار: قیمت‌ها ممکن است ساعت ۱۰ ناگهان حرکت کنند.']},
+ us_10y:{mode:'rates',en:['The US government sells new 10-year (or 30-year) bonds. The 10-year bond yield is the interest the government pays.','The 10-year yield is the "gravity" of the stock market: when it goes up, stocks (most of all tech and AI) usually go down, because safe bonds now pay more. Weak demand at an auction pushes the yield up.','Watch the yield after 1:00 PM: a jump of 0.05% or more is a warning for tech.','Results at 1:00 PM, during market hours.'],
+  fa:['دولت آمریکا اوراق قرضه ۱۰ ساله (یا ۳۰ ساله) تازه می‌فروشد. بازده اوراق ۱۰ ساله سودی است که دولت می‌پردازد.','بازده ۱۰ ساله «جاذبه» بازار سهام است: وقتی بالا می‌رود، سهم‌ها (بیشتر از همه فناوری و هوش مصنوعی) معمولاً پایین می‌آیند، چون اوراق امن حالا سود بیشتری می‌دهد. تقاضای ضعیف در حراج بازده را بالا می‌برد.','بعد از ساعت ۱ بازده را نگاه کن: پرش ۰٫۰۵٪ یا بیشتر هشدار برای فناوری است.','نتیجه ساعت ۱ بعدازظهر، در ساعت بازار.']},
+ boc:{mode:'ca_rates',en:['The Bank of Canada decides the Canadian interest rate.','It sets Canadian mortgage and loan rates and moves the Canadian dollar (CAD). It matters most for Canadian banks, utilities, pipelines and real estate.','A cut = usually good for Canadian stocks and a weaker CAD. A hike or "no cut" = Canadian banks and pipelines can drop.','9:45 AM decision (before 10:00), press conference at 10:30 AM.'],
+  fa:['بانک مرکزی کانادا نرخ بهره کانادا را تعیین می‌کند.','نرخ وام مسکن و وام کانادا و ارزش دلار کانادا از آن می‌آید. برای بانک‌ها، شرکت‌های خدماتی، خطوط لوله و املاک کانادا مهم‌تر است.','کاهش نرخ = معمولاً خوب برای سهم‌های کانادایی و دلار کانادای ضعیف‌تر. افزایش یا «کاهش ندادن» = بانک‌ها و خطوط لوله کانادا ممکن است افت کنند.','ساعت ۹:۴۵ صبح تصمیم، ساعت ۱۰:۳۰ کنفرانس خبری.']},
+ ca_cpi:{mode:'ca_rates',en:['Canada CPI: how fast everyday prices are rising in Canada (Canadian inflation).','High Canadian inflation = the Bank of Canada keeps rates high = Canadian banks, pipelines and real estate can fall, and the CAD gets stronger.','Compare with the forecast. It mostly moves Canadian stocks; US news still matters more for tech.','Out at 8:30 AM, before the open.'],
+  fa:['CPI کانادا: قیمت چیزهای روزمره در کانادا با چه سرعتی بالا می‌رود (تورم کانادا).','تورم بالای کانادا = بانک مرکزی کانادا نرخ را بالا نگه می‌دارد = بانک‌ها، خطوط لوله و املاک کانادا ممکن است افت کنند و دلار کانادا قوی‌تر شود.','با پیش‌بینی مقایسه کن. بیشتر روی سهم‌های کانادایی اثر دارد؛ برای فناوری، خبرهای آمریکا مهم‌ترند.','ساعت ۸:۳۰ صبح، قبل از باز شدن بازار.']},
+ ca_jobs:{mode:'ca_growth',en:['Canada jobs report: new jobs and the unemployment rate in Canada.','Strong jobs = a stronger Canadian economy and CAD, but fewer Bank of Canada cuts. Weak jobs = cuts come closer.','Compare with the forecast. Often on the same day and time as the US jobs report: the US number usually wins.','First Friday of the month, 8:30 AM.'],
+  fa:['گزارش اشتغال کانادا: شغل‌های تازه و نرخ بیکاری در کانادا.','شغل قوی = اقتصاد و دلار کانادای قوی‌تر، ولی کاهش نرخ کمتر. شغل ضعیف = کاهش نرخ نزدیک‌تر.','با پیش‌بینی مقایسه کن. اغلب همان روز و ساعت گزارش آمریکاست: معمولاً عدد آمریکا اثر بیشتری دارد.','اولین جمعه ماه، ساعت ۸:۳۰ صبح.']},
+ ca_gdp:{mode:'ca_growth',en:['Canada GDP: how fast the Canadian economy grew.','Strong growth helps Canadian banks, energy and miners; weak growth raises recession fear and Bank of Canada cuts.','Compare with the forecast.','Out at 8:30 AM.'],
+  fa:['GDP کانادا: اقتصاد کانادا چقدر رشد کرد.','رشد قوی به بانک‌ها، انرژی و معدنی‌های کانادا کمک می‌کند؛ رشد ضعیف ترس از رکود و کاهش نرخ را بیشتر می‌کند.','با پیش‌بینی مقایسه کن.','ساعت ۸:۳۰ صبح.']},
+ ca_retail:{mode:'ca_growth',en:['Canada retail sales: how much Canadians spent.','Strong spending helps Canadian stores and banks; it is a smaller number for the market.','Compare with the forecast.','Out at 8:30 AM.'],
+  fa:['خرده‌فروشی کانادا: کانادایی‌ها چقدر خرید کردند.','خرید قوی به فروشگاه‌ها و بانک‌های کانادا کمک می‌کند؛ برای بازار عدد کوچک‌تری است.','با پیش‌بینی مقایسه کن.','ساعت ۸:۳۰ صبح.']},
+ election:{en:['A US election day.','Results come in the evening. The next day the market can swing, most of all in banks, energy, defense and health stocks.','Nothing to compare: watch the results and the next morning.','The market is open on the day; the move comes the day after.'],
+  fa:['روز انتخابات آمریکا.','نتیجه‌ها شب می‌آیند. روز بعد بازار ممکن است نوسان کند، بیشتر در بانک‌ها، انرژی، دفاعی و سلامت.','چیزی برای مقایسه نیست: نتیجه‌ها و صبح روز بعد را نگاه کن.','بازار آن روز باز است؛ حرکت روز بعد می‌آید.']},
+ opex:{en:['Monthly options expiry (third Friday).','Many options contracts end today. Big traders adjust their positions, so prices can jump around, most of all in the last hour (3-4 PM), and volume is high.','Nothing to compare. The moves usually do not mean anything about the company.','Be careful with orders near 3:30-4:00 PM.'],
+  fa:['سررسید ماهانه اختیار معامله (جمعه سوم ماه).','قراردادهای زیادی امروز تمام می‌شوند. معامله‌گرهای بزرگ موقعیتشان را عوض می‌کنند، پس قیمت‌ها بالا و پایین می‌پرند، بیشتر در ساعت آخر (۳ تا ۴) و حجم بالاست.','چیزی برای مقایسه نیست. این حرکت‌ها معمولاً درباره خود شرکت معنایی ندارند.','نزدیک ۳:۳۰ تا ۴ با سفارش‌ها محتاط باش.']},
+ quad:{en:['Quad witching: four kinds of contracts end on the same day, and the S&P 500 and Nasdaq-100 indexes change their members.','Index funds must buy the stocks that join and sell the ones that leave, at the close. Volume is huge and prices can jump in the last minutes.','A stock joining the S&P 500 or Nasdaq-100 often rises before this day.','The big moves come at 3:50-4:00 PM.'],
+  fa:['جادوگری چهارگانه (Quad witching): چهار نوع قرارداد در یک روز تمام می‌شوند و شاخص‌های S&P 500 و نزدک ۱۰۰ اعضایشان را عوض می‌کنند.','صندوق‌های شاخصی باید سهم‌های تازه را بخرند و سهم‌های خارج‌شده را بفروشند، سر بسته شدن بازار. حجم خیلی بالاست و قیمت‌ها ممکن است دقیقه‌های آخر بپرند.','سهمی که وارد S&P 500 یا نزدک ۱۰۰ می‌شود اغلب قبل از این روز بالا می‌رود.','حرکت‌های بزرگ ساعت ۳:۵۰ تا ۴ است.']},
+ holiday:{en:['A market holiday or an early close.','On a closed day no orders fill. On an early-close day the market stops at 1:00 PM and trading is thin.','If only ONE country is closed, your stocks in the other country still trade (and CDRs follow the US price).','Check your open limit orders the day before.'],
+  fa:['تعطیلی بازار یا بسته شدن زودتر.','در روز تعطیل هیچ سفارشی انجام نمی‌شود. در روز نیمه‌تعطیل بازار ساعت ۱ بسته می‌شود و معاملات کم است.','اگر فقط یک کشور تعطیل باشد، سهم‌های تو در کشور دیگر معامله می‌شوند (و CDRها قیمت آمریکا را دنبال می‌کنند).','سفارش‌های باز را روز قبل چک کن.']},
+ dividend:{en:['A dividend date for a stock you own.','Ex-dividend day: you must own the stock BEFORE this day to get the next dividend; on this day the price usually drops by about the dividend. Payment day: the money comes into your account.','The small drop on the ex-day is normal: it is not bad news.','Nothing to do unless you plan to sell around this day.'],
+  fa:['تاریخ سود نقدی یک سهم که داری.','روز Ex-dividend: باید سهم را قبل از این روز داشته باشی تا سود بعدی را بگیری؛ این روز قیمت معمولاً به اندازه سود پایین می‌آید. روز پرداخت: پول به حسابت می‌آید.','افت کوچک در این روز عادی است: خبر بدی نیست.','کاری لازم نیست، مگر بخواهی نزدیک این روز بفروشی.']},
+};
+// what a HOT / STRONG result usually does to each group (the opposite for a COOL / WEAK one)
+const GE={
+ rates:{tech:['Usually DOWN: higher bond yields make future profits worth less; tech and AI fall the most.','معمولاً پایین: بازده بالاتر اوراق ارزش سودهای آینده را کم می‌کند؛ فناوری و هوش مصنوعی بیشترین افت را دارند.'],
+  banks:['Mixed: higher rates help what banks earn on loans, but slowdown fear can hurt them.','دوگانه: نرخ بالاتر سود بانک از وام را بیشتر می‌کند، ولی ترس از کندی اقتصاد می‌تواند ضربه بزند.'],
+  finance:['Often DOWN with the market.','اغلب همراه بازار پایین.'],
+  gold:['Usually DOWN: a stronger US dollar and higher yields pull gold down. A COOL result usually lifts gold miners.','معمولاً پایین: دلار قوی‌تر و بازده بالاتر طلا را پایین می‌کشد. نتیجه خنک معمولاً معدنی‌های طلا را بالا می‌برد.'],
+  metals:['Down if traders fear a slowdown; copper and uranium follow the economy.','اگر ترس از کندی اقتصاد باشد پایین؛ مس و اورانیوم اقتصاد را دنبال می‌کنند.'],
+  energy:['Small effect; follows oil.','اثر کم؛ نفت را دنبال می‌کند.'],
+  pipes:['Usually DOWN: they carry big debt and pay dividends, so they move like bonds when rates rise.','معمولاً پایین: بدهی زیاد دارند و سود نقدی می‌دهند، پس وقتی نرخ بالا می‌رود مثل اوراق قرضه رفتار می‌کنند.'],
+  airline:['Down: higher rates slow travel spending.','پایین: نرخ بالاتر خرج سفر را کم می‌کند.'],
+  consumer:['Mixed: high inflation squeezes shoppers and profit margins.','دوگانه: تورم بالا به خریدارها و حاشیه سود فشار می‌آورد.'],
+  industrial:['A little DOWN: higher borrowing costs slow new orders.','کمی پایین: قرض گران‌تر سفارش‌های تازه را کند می‌کند.']},
+ growth:{tech:['Mixed: a strong economy is good, but it can push yields up and delay rate cuts, which hurts tech.','دوگانه: اقتصاد قوی خوب است، ولی می‌تواند بازده اوراق را بالا ببرد و کاهش نرخ را عقب بیندازد که به فناوری ضربه می‌زند.'],
+  banks:['Usually UP: more loans and fewer bad debts.','معمولاً بالا: وام بیشتر و بدهی سوخت‌شده کمتر.'],
+  finance:['Usually UP.','معمولاً بالا.'],
+  gold:['Often DOWN: strong data = higher yields and a stronger dollar.','اغلب پایین: داده قوی = بازده بالاتر و دلار قوی‌تر.'],
+  metals:['Usually UP: building and factories need copper and uranium.','معمولاً بالا: ساخت‌وساز و کارخانه‌ها به مس و اورانیوم نیاز دارند.'],
+  energy:['Usually UP: more demand for oil.','معمولاً بالا: تقاضای بیشتر برای نفت.'],
+  pipes:['A little DOWN if yields rise.','اگر بازده اوراق بالا برود کمی پایین.'],
+  airline:['Usually UP: more travel.','معمولاً بالا: سفر بیشتر.'],
+  consumer:['Usually UP: people spend more.','معمولاً بالا: مردم بیشتر خرج می‌کنند.'],
+  industrial:['Usually UP: more orders.','معمولاً بالا: سفارش بیشتر.']}};
+GE.ca_rates=GE.rates;GE.ca_growth=GE.growth;
+const GN={tech:['tech / AI','فناوری / هوش مصنوعی'],banks:['bank','بانک'],finance:['finance','مالی'],gold:['gold miner','معدن طلا'],metals:['metals / uranium','فلزات / اورانیوم'],
+ energy:['oil and gas','نفت و گاز'],pipes:['pipeline / utility','خط لوله / خدمات'],airline:['airline','هواپیمایی'],consumer:['consumer','مصرفی'],industrial:['industrial','صنعتی']};
+const HOT={rates:['If the result is HOTTER than expected (more inflation / higher rates):','اگر نتیجه داغ‌تر از انتظار باشد (تورم بیشتر / نرخ بالاتر):'],
+ growth:['If the economy is STRONGER than expected:','اگر اقتصاد قوی‌تر از انتظار باشد:']};
+
+function cTime(e){if(e.kind==='earnings'){if(e.known)return[e.time+(e.slot?' · '+SLOT[e.slot]:''),''];
+  if(e.slot)return[SLOT[e.slot]+' (exact time not announced yet)',''];return['time not announced yet','no']}
+ if(e.kind==='holiday')return[e.time?'closes '+e.time:'closed all day',''];
+ return[e.time||'all day',''] }
+function cOn(e){const k=e.kind==='earnings'?'e:'+e.tk:'x:'+e.id;if(k in CLOC)return CLOC[k].on;
+ if(!CPRIV)return e.kind!=='earnings';
+ return e.kind==='earnings'?(CPRIV.on||[]).includes(e.tk):!(CPRIV.off||[]).includes(k)}
+function cKey(e){return e.kind==='earnings'?'e:'+e.tk:'x:'+e.id}
+function cAll(){const a=((CPUB&&CPUB.events)||[]).concat((CPRIV&&CPRIV.ev)||[]);const t0=new Date().toISOString().slice(0,10);
+ const key=e=>{const t=e.time&&/M$/.test(e.time)?(()=>{let[h,m]=e.time.replace(/ [AP]M/,'').split(':').map(Number);if(/PM/.test(e.time)&&h<12)h+=12;if(/AM/.test(e.time)&&h==12)h=0;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')})():'00:00';return e.date+' '+t};
+ return a.filter(e=>e.date>=t0).sort((x,y)=>key(x)<key(y)?-1:key(x)>key(y)?1:0)}
+function cMine(e){const H=(CPRIV&&CPRIV.hold)||{};const ex=EX[e.type]||{};const m=ex.mode;
+ if(e.kind==='earnings'){if(H[e.tk])return[['You OWN '+e.tk+'. Earnings day is the biggest move of the quarter for one stock: up or down 5-15% is normal. You said: "On earnings I always made money" — the robot never blocks a buy because of earnings, it only asks for more attention.','تو '+e.tk+' را داری. روز گزارش بزرگ‌ترین حرکت فصل برای یک سهم است: ۵ تا ۱۵٪ بالا یا پایین عادی است. خودت گفتی «در گزارش سود همیشه سود کردم» — ربات به خاطر گزارش هیچ خریدی را نمی‌بندد، فقط توجه بیشتری می‌خواهد.']];
+  const peers=Object.keys(H).filter(t=>H[t][0]==='tech'&&t!==e.tk);
+  return peers.length&&/NVDA|AMD|MU|AVGO|ASML|AMAT|INTC|QCOM|SMCI|TSM|ARM/.test(e.tk)?[['A big chip company: its result often moves your other chip / AI stocks too ('+peers.slice(0,6).join(', ')+').','یک شرکت بزرگ تراشه: نتیجه‌اش اغلب سهم‌های تراشه و هوش مصنوعی دیگر تو را هم حرکت می‌دهد ('+peers.slice(0,6).join('، ')+').']]:[]}
+ if(!m||!GE[m])return[];
+ const ca=m.startsWith('ca_'),gs={};
+ Object.keys(H).forEach(t=>{const[g,cc]=H[t];if(ca&&cc!=='CA')return;(gs[g]=gs[g]||[]).push(t)});
+ const out=Object.keys(gs).map(g=>[(gs[g].join(', '))+' ('+GN[g][0]+'): '+GE[m][g][0],(gs[g].join('، '))+' ('+GN[g][1]+'): '+GE[m][g][1]]);
+ if(ca&&Object.values(H).some(x=>x[1]==='US'))out.push(['Your US stocks and CDRs (NVDA, MSFT...) mostly follow US news; a stronger CAD makes their CAD price look a bit lower.','سهم‌های آمریکایی و CDRهای تو (NVDA، MSFT و...) بیشتر خبرهای آمریکا را دنبال می‌کنند؛ دلار کانادای قوی‌تر قیمت دلار کانادایی آن‌ها را کمی پایین‌تر نشان می‌دهد.']);
+ if(!ca&&Object.values(H).some(x=>x[1]==='CA'))out.push(['The US moves everything: your Canadian stocks usually follow the US market on this day too.','آمریکا همه چیز را حرکت می‌دهد: سهم‌های کانادایی تو هم معمولاً این روز بازار آمریکا را دنبال می‌کنند.']);
+ return out}
+function cExplain(e){let ex=EX[e.type];
+ if(e.kind==='earnings')ex={en:['An earnings report: the company tells its profit (EPS = earnings per share) and sales for the last 3 months, and often a forecast ("guidance").',
+  (e.slot==='after'?'It comes AFTER the close, so the big move shows after-hours and at the next open.':e.slot==='before'?'It comes BEFORE the open, so the move shows at 9:30 AM.':'The time is not announced yet: the robot updates it as soon as the company says.')+' A conference call follows (about 30 minutes later), where managers explain the numbers.',
+  'The market compares profit and sales with what analysts EXPECTED. A beat with a weak forecast can still drop the price; the forecast often matters more than the past quarter.',
+  'The robot sends the RESULT alert about 20 minutes after the report (free) and a second report after the call (about $0.04).'],
+  fa:['گزارش سود: شرکت سود (EPS = سود هر سهم) و فروش ۳ ماه گذشته را اعلام می‌کند، و اغلب پیش‌بینی آینده («گایدنس»).',
+  (e.slot==='after'?'بعد از بسته شدن بازار می‌آید، پس حرکت بزرگ بعد از ساعت بازار و در باز شدن روز بعد دیده می‌شود.':e.slot==='before'?'قبل از باز شدن بازار می‌آید، پس حرکت ساعت ۹:۳۰ دیده می‌شود.':'ساعتش هنوز اعلام نشده: ربات به محض اعلام شرکت آن را به‌روز می‌کند.')+' بعد از آن (حدود ۳۰ دقیقه بعد) کنفرانس تلفنی است که مدیران اعداد را توضیح می‌دهند.',
+  'بازار سود و فروش را با انتظار تحلیلگران مقایسه می‌کند. نتیجه بهتر با پیش‌بینی ضعیف هم می‌تواند قیمت را پایین بیاورد؛ پیش‌بینی اغلب از فصل گذشته مهم‌تر است.',
+  'ربات حدود ۲۰ دقیقه بعد از گزارش هشدار نتیجه را می‌فرستد (رایگان) و بعد از کنفرانس یک گزارش دوم (حدود ۰٫۰۴ دلار).']};
+ if(e.kind==='reminder'||!ex)return null;
+ const L=['What it is','Why it matters','What to watch','On the day'],LF=['این چیست','چرا مهم است','به چه نگاه کنیم','در آن روز'];
+ const mine=cMine(e),m=ex.mode&&HOT[ex.mode.replace('ca_','')];
+ const sec=(lab,txt)=>'<h4>'+lab+'</h4><p>'+ce(txt)+'</p>';
+ let en='<div class="en">'+L.map((l,i)=>sec(l,ex.en[i])).join('');
+ let fa='<div class="fa">'+LF.map((l,i)=>sec(l,ex.fa[i])).join('');
+ if(mine.length){en+='<h4>What it can do to YOUR holdings</h4>'+(m?'<p>'+ce(m[0])+'</p>':'')+'<ul>'+mine.map(x=>'<li>'+ce(x[0])+'</li>').join('')+'</ul>'+(m?'<p>If it is cooler / weaker than expected, usually the opposite.</p>':'');
+  fa+='<h4>چه اثری روی سهم‌های تو دارد</h4>'+(m?'<p>'+ce(m[1])+'</p>':'')+'<ul>'+mine.map(x=>'<li>'+ce(x[1])+'</li>').join('')+'</ul>'+(m?'<p>اگر خنک‌تر یا ضعیف‌تر از انتظار باشد، معمولاً برعکس.</p>':'')}
+ else if(m&&!CPRIV){en+='<p class="mu">Your holdings show here once DipWise has loaded your private data.</p>'}
+ return en+'</div>'+fa+'</div>'}
+function cPlain(node,cls){const n=node.querySelector('.'+cls);return n?n.innerText.replace(/\n+/g,'. '):''}
+let CSPEAK=null;
+function cSay(btn,node,lang){const s=window.speechSynthesis;if(!s){alert('This browser cannot read aloud. Use 📤 Share and send it to Google.');return}
+ if(CSPEAK===btn){s.cancel();CSPEAK=null;btn.textContent=btn.dataset.l;return}
+ s.cancel();const u=new SpeechSynthesisUtterance(cPlain(node,lang==='fa'?'fa':'en'));u.lang=lang==='fa'?'fa-IR':'en-US';u.rate=.95;
+ const v=s.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;
+ else if(lang==='fa'){alert('This phone has no Farsi voice. Use 📤 Share → Google (or Google Translate) to hear it in Farsi.');return}
+ document.querySelectorAll('.ce .ab button[data-l]').forEach(b=>b.textContent=b.dataset.l);
+ u.onend=()=>{if(CSPEAK===btn){CSPEAK=null;btn.textContent=btn.dataset.l}};CSPEAK=btn;btn.textContent='⏹ Stop';s.speak(u)}
+function cShare(e,node){const text=e.title+' · '+e.date+' '+(e.time||'')+'\n\n'+cPlain(node,'en')+'\n\n'+cPlain(node,'fa');
+ if(navigator.share)navigator.share({title:'DipWise · '+e.title,text}).catch(()=>{});
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('Copied. Paste it into Google, WhatsApp or any app.'))}
+function cToggle(e,btn){const k=cKey(e),on=!cOn(e);
+ const what=e.kind==='earnings'?e.tk+' earnings (every quarter)':e.title+' ('+e.date+')';
+ if(!confirm((on?'Turn ON ':'Turn OFF ')+what+'?\n'+(on?'You get 2 notifications (1 day before + 15 minutes before) and the robot\'s report'+(e.paid?' ('+e.cost+').':'.'):'It stays on the calendar: no notification, no report, no cost.')))return;
+ CLOC[k]={on,at:Date.now()};try{localStorage.setItem('dw-cal-loc',JSON.stringify(CLOC))}catch(x){}
+ go('cal '+(on?'on ':'off ')+k,'',null);cDraw()}
+function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime(e);
+ d.className='ce k-'+e.kind+(e.big?' big':'')+(on?'':' off');
+ const cost=e.paid?'Report '+(e.cost||'')+(e.kind==='earnings'?' a quarter':''):(e.kind==='reminder'?'your reminder · free':'free · no paid report');
+ d.innerHTML='<div class="t1"><span class="tm '+cls+'">'+ce(tm)+'</span><span>'+(FLAG[e.cc]||'')+' '+(ICON[e.kind]||'📅')+'</span><span class="ti">'+ce(e.title)+'</span>'+(e.big?'<span class="bg">BIG</span>':'')+
+  ((CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]&&e.kind==='earnings')?'<span class="bg" style="background:#1D9E75">you own it</span>':'')+'</div>'+
+  '<div class="t2"><button class="sw'+(on?'':' is-off')+'">'+(on?'🔔 ON':'🔕 OFF')+'</button><span class="cost">'+ce(cost)+'</span>'+(e.call?'<span class="cost">· call '+ce(e.call)+'</span>':'')+'</div>';
+ d.querySelector('.sw').onclick=()=>cToggle(e,d.querySelector('.sw'));
+ if(e.kind==='reminder'){const r=document.createElement('button');r.className='rm';r.textContent='🗑 Delete';
+  r.onclick=()=>{if(confirm('Delete this reminder?\n'+e.title)){go('cal remove '+e.id,'',null);if(CPRIV)CPRIV.ev=(CPRIV.ev||[]).filter(x=>x.id!==e.id);cDraw()}};d.querySelector('.t2').appendChild(r)}
+ const html=cExplain(e);
+ if(html){const det=document.createElement('details');det.innerHTML='<summary>Explain · توضیح</summary><div class="ex">'+html+'</div><div class="ab">'+
+   '<button data-l="🔊 Listen EN">🔊 Listen EN</button><button data-l="🔊 گوش بده فارسی">🔊 گوش بده فارسی</button><button>📤 Share</button></div>';
+  const ab=det.querySelectorAll('.ab button'),ex=det.querySelector('.ex');
+  ab[0].onclick=()=>cSay(ab[0],ex,'en');ab[1].onclick=()=>cSay(ab[1],ex,'fa');ab[2].onclick=()=>cShare(e,ex);d.appendChild(det)}
+ return d}
+const CFS=[['all','All · همه'],['on','🔔 ON only'],['US','🇺🇸 US'],['CA','🇨🇦 Canada'],['earnings','📊 Earnings'],['economy','📈 Economy'],['mine','⭐ My stocks']];
+function cPass(e){if(CF==='all')return true;if(CF==='on')return cOn(e);if(CF==='US'||CF==='CA')return e.cc===CF;
+ if(CF==='mine')return !!(CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]);if(CF==='economy')return e.kind==='economy'||e.kind==='market';return e.kind===CF}
+function cDraw(){const box=document.getElementById('cal-box');box.innerHTML='';
+ const head=document.createElement('div');head.innerHTML='<p class="mu" style="margin:4px 0">🔔 ON = notification 1 day before + 15 minutes before + the robot\'s report. 🔕 OFF = shown only, no cost. Toronto time.<br><span style="direction:rtl;display:block;text-align:right">🔔 روشن = اعلان یک روز قبل و ۱۵ دقیقه قبل + گزارش ربات. 🔕 خاموش = فقط نمایش، بدون هزینه.</span></p>';box.appendChild(head);
+ const f=document.createElement('div');f.className='cf';CFS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(CF===k)b.className='on';b.onclick=()=>{CF=k;cDraw()};f.appendChild(b)});box.appendChild(f);
+ const add=document.createElement('div');add.id='cal-add';const td=new Date().toISOString().slice(0,10);
+ add.innerHTML='<b>⏰ + Add</b><input type="date" min="'+td+'" value="'+td+'"><input type="time"><input type="text" placeholder="what to remember (e.g. check NVDA)"><button>Add</button>'+
+  '<span class="mu" style="width:100%;font-size:12px">Or in Telegram: remind me Friday 10 am check NVDA · یا در تلگرام بنویس</span>';
+ add.querySelector('button').onclick=()=>{const[i1,i2,i3]=add.querySelectorAll('input');const t=i3.value.trim();
+  if(!i1.value||!t){alert('Pick a date and type what to remember.');return}
+  go('remind '+i1.value+(i2.value?' '+i2.value:'')+' '+t,'',null);
+  CPRIV=CPRIV||{hold:{},on:[],off:[],ev:[]};(CPRIV.ev=CPRIV.ev||[]).push({id:'new'+Date.now(),kind:'reminder',type:'reminder',date:i1.value,time:i2.value?new Date('2000-01-01T'+i2.value).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):null,title:t});
+  i3.value='';cDraw()};
+ box.appendChild(add);
+ const all=cAll().filter(cPass);let day='';
+ if(!CPUB)box.insertAdjacentHTML('beforeend','<p class="mu">Loading the calendar...</p>');
+ else if(!all.length)box.insertAdjacentHTML('beforeend','<p class="mu">Nothing here.</p>');
+ all.slice(0,400).forEach(e=>{if(e.date!==day){day=e.date;const h=document.createElement('h3');
+  h.textContent=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'});box.appendChild(h)}
+  box.appendChild(cCard(e))});
+ box.insertAdjacentHTML('beforeend','<p class="mu">Updated by the robot: '+ce((CPUB&&CPUB.updated)||'never')+(CPRIV&&CPRIV.at?' · your switches: '+new Date(CPRIV.at*1000).toLocaleString():'')+'</p>')}
+function cBadge(){const t0=new Date().toISOString().slice(0,10),t1=new Date(Date.now()+86400000).toISOString().slice(0,10);
+ const n=cAll().filter(e=>(e.date===t0||e.date===t1)&&cOn(e)).length,c=document.getElementById('cal-n');c.textContent=n;c.style.display=n?'':'none'}
+async function cLoad(){
+ try{const r=await fetch(CAL_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)CPUB=await r.json()}catch(e){}
+ if(typeof TOPIC!=='undefined'&&TOPIC){try{const t=await (await fetch('https://ntfy.sh/'+TOPIC+'-cal/json?poll=1&since=latest')).text();
+  const L=t.trim().split('\n').filter(Boolean);if(L.length){const p=JSON.parse(JSON.parse(L[L.length-1]).message);
+   if(!CPRIV||!CPRIV.at||p.at>=CPRIV.at){CPRIV=p;Object.keys(CLOC).forEach(k=>{if(CLOC[k].at<p.at*1000-60000)delete CLOC[k]});
+    try{localStorage.setItem('dw-cal-priv',JSON.stringify(p));localStorage.setItem('dw-cal-loc',JSON.stringify(CLOC))}catch(x){}}}}catch(e){}}
+ else setTimeout(cLoad,2000);
+ if(!document.getElementById('cal-box').hidden)cDraw();cBadge()}
+document.getElementById('cal-btn').onclick=()=>{const b=document.getElementById('cal-box');b.hidden=!b.hidden;if(!b.hidden)cDraw()};
+if(location.hash==='#cal'){document.getElementById('cal-box').hidden=false;setTimeout(()=>document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'}),300)}
+cLoad();setInterval(cLoad,180000);
 
 document.querySelectorAll('.btn:not(.lst)').forEach(b=>b.onclick=()=>go(b.dataset.w,b.dataset.cost,b));
 window.dwCo=function(s){s=String(s||'').toUpperCase();if(!s)return null;for(const c of document.querySelectorAll('.l1 .cobox[data-k]')){const ks=c.dataset.k.toUpperCase().split(' ');if(ks.includes(s)||(!s.includes(':')&&ks.some(k=>k.split(':').pop()===s)))return c}return null};window.dwMini=function(s){const c=dwCo(s),m=c&&c.querySelector('.mini');if(m)return m.outerHTML;const t=String(s||'').split(':').pop().slice(0,2).replace(/[^A-Za-z0-9]/g,'');return '<span class="mini" data-i="'+t+'"></span>'};window.dwAbout=function(s){const c=dwCo(s),b=c&&c.querySelector('.bd');return '<details class="dd"><summary><span class="t">🏢 <span class="fa" style="display:inline">دربارهٔ شرکت</span> · About the company</span><span class="ch">▼</span></summary><div class="bd">'+(b?b.innerHTML:'<p class="fa">این شرکت هنوز در لیست ۱ نیست؛ وقتی اضافه شود، لوگو و شناسنامه‌اش همان موقع نوشته می‌شود.</p><p>Not in List 1 yet: its logo and company profile are written the moment it is added.</p>')+'</div></details>'};window.dwFirst=function(t){t=String(t||'');for(const m of t.matchAll(/[A-Z]{2,6}:[A-Z0-9.\-]+/g))if(dwCo(m[0]))return m[0];for(const m of t.matchAll(/\b[A-Z][A-Z0-9.]{1,5}\b/g))if(dwCo(m[0]))return m[0];return ''};document.querySelectorAll('.l1 .gsend[data-w]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(b.dataset.w,b.dataset.cost,b)});document.querySelectorAll('.l1 .ren').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const v=prompt('New name for this list (now: '+b.dataset.now+')\nاسم تازهٔ لیست:',b.dataset.now);if(v===null)return;const n=v.replace(/\s+/g,' ').trim().slice(0,30);if(!n||n===b.dataset.now){say('','Nothing changed.');return}go('rename list1 '+n,'',b)});
