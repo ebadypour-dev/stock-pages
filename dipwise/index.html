@@ -116,6 +116,9 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn lst" style="--c:#185FA5" data-l="manual" title="Robot manual: how the robot works inside (where it runs, when it does what, where the numbers come from). Opens here, nothing is sent."><b>📘 robot manual</b><small>راهنمای ربات · how the robot works inside</small></button>
 <button class="btn" style="--c:#0F6E56" data-w="update now" data-cost="" title="New Help / manual waiting · راهنمای تازه آماده است:
 • Calendar box now shows 3 lines; ▼ show all opens the whole list, ▲ show less closes it.
+• Red number on the Calendar bar removed.
+• Calendar: a blue line between days.
+• Calendar: earnings with no exact time now sit in the right place (before open / after close), not at the top.
 • DipWise Calendar is now an always-open box that scrolls inside (like your Google Calendar widget): Today first, one line per event, tap it for more.
 • The robot remembers every economy result (jobs, CPI, Fed...) and uses it in its reports until the next one comes out.
 • Calendar: ON events are green, OFF are gray; one tap opens the switch and the whole explanation.
@@ -267,13 +270,14 @@ h3{font-size:14px;margin:16px 0 6px}
 .sg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sg button,.sg a.ln{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;text-decoration:none}
 .sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
 #sug-box h3{margin:12px 0 4px}</style><button id="chk-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#2F5D50">✅ چک‌لیست پیشنهادها · Suggestions checklist</button>
-<div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span><span id="cal-tg" style="float:right;font-size:13px;opacity:.9">⚙ filters · + add ▾</span></button>
+<div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-tg" style="float:right;font-size:13px;opacity:.9">⚙ filters · + add ▾</span></button>
 <div id="cal-box"><div id="cal-tools" hidden></div><div id="cal-fl"></div><div id="cal-list"><p class="mu">Loading the calendar...</p></div><button id="cal-more" hidden>▼ همه · show all</button><div id="cal-ft" class="mu"></div></div>
 <style>
 #cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin:6px 0 10px}
 #cal-list{max-height:380px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative}
 #cal-list h3{position:sticky;top:0;z-index:2;background:var(--card);margin:0;padding:8px 0 4px;font-size:16px;border-bottom:1px solid var(--bd)}
 #cal-more{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;margin:4px 0 0;padding:6px;border:0;border-radius:10px;background:var(--bg);color:#185FA5;cursor:pointer}
+#cal-list .dsep{height:3px;background:#185FA5;border-radius:2px;margin:12px 0 0;opacity:.85}
 #cal-list h3.td{color:#185FA5}#cal-ft{font-size:11px;margin-top:4px}
 #cal-fl{font-size:13px;margin:2px 0 4px}#cal-fl button{font:inherit;font-size:12px;border:0;border-radius:10px;padding:2px 8px;background:#185FA5;color:#fff;cursor:pointer}
 .ce .row{display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer;min-width:0}
@@ -615,7 +619,7 @@ function cOn(e){const k=e.kind==='earnings'?'e:'+e.tk:'x:'+e.id;if(k in CLOC)ret
  return e.kind==='earnings'?(CPRIV.on||[]).includes(e.tk):!(CPRIV.off||[]).includes(k)}
 function cKey(e){return e.kind==='earnings'?'e:'+e.tk:'x:'+e.id}
 function cAll(){const a=((CPUB&&CPUB.events)||[]).concat((CPRIV&&CPRIV.ev)||[]);const t0=cTd(0);
- const key=e=>{const t=e.time&&/M$/.test(e.time)?(()=>{let[h,m]=e.time.replace(/ [AP]M/,'').split(':').map(Number);if(/PM/.test(e.time)&&h<12)h+=12;if(/AM/.test(e.time)&&h==12)h=0;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')})():'00:00';return e.date+' '+t};
+ const key=e=>{const t=e.time&&/M$/.test(e.time)?(()=>{let[h,m]=e.time.replace(/ [AP]M/,'').split(':').map(Number);if(/PM/.test(e.time)&&h<12)h+=12;if(/AM/.test(e.time)&&h==12)h=0;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')})():({before:'07:00',during:'12:00',after:'16:01'}[e.slot]||'00:00');return e.date+' '+t};  // 12-03: no exact time = placed by before / during / after the market, all-day first
  return a.filter(e=>e.date>=t0).sort((x,y)=>key(x)<key(y)?-1:key(x)>key(y)?1:0)}
 function cMine(e){const H=(CPRIV&&CPRIV.hold)||{};const ex=EX[e.type]||{};const m=ex.mode;
  if(e.kind==='earnings'){if(H[e.tk])return[['You OWN '+e.tk+'. Earnings day is the biggest move of the quarter for one stock: up or down 5-15% is normal. You said: "On earnings I always made money" — the robot never blocks a buy because of earnings, it only asks for more attention.','تو '+e.tk+' را داری. روز گزارش بزرگ‌ترین حرکت فصل برای یک سهم است: ۵ تا ۱۵٪ بالا یا پایین عادی است. خودت گفتی «در گزارش سود همیشه سود کردم» — ربات به خاطر گزارش هیچ خریدی را نمی‌بندد، فقط توجه بیشتری می‌خواهد.']];
@@ -716,7 +720,7 @@ function cList(top){const L=document.getElementById('cal-list'),keep=top?0:L.scr
  const all=cAll().filter(cPass);let day='';const t0=cTd(0),t1=cTd(1);
  if(!CPUB)L.innerHTML='<p class="mu">Loading the calendar...</p>';
  else if(!all.length)L.innerHTML='<p class="mu">Nothing here.</p>';
- all.slice(0,400).forEach(e=>{if(e.date!==day){day=e.date;const h=document.createElement('h3');
+ all.slice(0,400).forEach(e=>{if(e.date!==day){if(day){const sp=document.createElement('div');sp.className='dsep';L.appendChild(sp)}day=e.date;const h=document.createElement('h3');
   const nice=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   h.textContent=(day===t0?'Today, ':day===t1?'Tomorrow, ':'')+nice;if(day===t0)h.className='td';L.appendChild(h)}
   L.appendChild(cCard(e))});
@@ -728,8 +732,6 @@ function cFit(){const L=document.getElementById('cal-list'),b=document.getElemen
  L.style.maxHeight=(c[3].offsetTop-3)+'px';b.textContent='▼ همه · show all ('+c.length+')'}
 document.getElementById('cal-more').onclick=()=>{CBIG=!CBIG;cFit();if(!CBIG){document.getElementById('cal-list').scrollTop=0;document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'})}};
 function cDraw(){cList()}
-function cBadge(){const t0=cTd(0),t1=cTd(1);
- const n=cAll().filter(e=>(e.date===t0||e.date===t1)&&cOn(e)).length,c=document.getElementById('cal-n');c.textContent=n;c.style.display=n?'':'none'}
 async function cLoad(){
  try{const r=await fetch(CAL_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)CPUB=await r.json()}catch(e){}
  if(typeof TOPIC!=='undefined'&&TOPIC){try{const t=await (await fetch('https://ntfy.sh/'+TOPIC+'-cal/json?poll=1&since=latest')).text();
@@ -737,7 +739,7 @@ async function cLoad(){
    if(!CPRIV||!CPRIV.at||p.at>=CPRIV.at){CPRIV=p;Object.keys(CLOC).forEach(k=>{if(CLOC[k].at<p.at*1000-60000)delete CLOC[k]});
     try{localStorage.setItem('dw-cal-priv',JSON.stringify(p));localStorage.setItem('dw-cal-loc',JSON.stringify(CLOC))}catch(x){}}}}catch(e){}}
  else setTimeout(cLoad,2000);
- cList();cBadge()}
+ cList()}
 document.getElementById('cal-btn').onclick=()=>{const b=document.getElementById('cal-tools');b.hidden=!b.hidden;if(!b.hidden)cTools();document.getElementById('cal-tg').textContent=b.hidden?'⚙ filters · + add ▾':'close ▴'};
 if(location.hash==='#cal')setTimeout(()=>document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'}),300);
 cLoad();setInterval(cLoad,180000);
