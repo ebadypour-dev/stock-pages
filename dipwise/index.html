@@ -107,6 +107,8 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn" style="--c:#0F6E56" data-w="update now" data-cost="" title="New Help / manual waiting · راهنمای تازه آماده است:
 • DipWise Calendar is now an always-open box that scrolls inside (like your Google Calendar widget): Today first, one line per event, tap it for more.
 • The robot remembers every economy result (jobs, CPI, Fed...) and uses it in its reports until the next one comes out.
+• Calendar: ON events are green, OFF are gray; one tap opens the switch and the whole explanation.
+• The robot holds more for its buy / sell strategy: economy results, what the Fed / Bank of Canada said, every earnings result (switched-OFF companies too, quietly) and same-group companies&#x27; recent reports.
 • Old &#x27;first 30 minutes&#x27; method removed: morning report sell/buy prices come only from the bot brain (one sell price, no balanced/patient, no open rule).
 • &#x27;Buy zone&#x27; range removed from the stock page and alerts: one buy number from the bot brain.
 • Old &#x27;BUY ZONE&#x27; message (off since Nov 27) removed completely, also its silent copy and self-check questions.
@@ -270,7 +272,7 @@ h3{font-size:14px;margin:16px 0 6px}
 .ce{border:1px solid var(--bd);border-left:6px solid #888;border-radius:10px;padding:7px 9px;margin:5px 0}
 .ce.k-earnings{border-left-color:#7F77DD}.ce.k-economy{border-left-color:#185FA5}.ce.k-economy.big{border-left-color:#E24B4A}
 .ce.k-holiday{border-left-color:#BA7517}.ce.k-dividend{border-left-color:#1D9E75}.ce.k-reminder{border-left-color:#D4537E}.ce.k-market{border-left-color:#5F5E5A}
-.ce.off{opacity:.62}.ce .t1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ce .tm{font-weight:700;white-space:nowrap}
+.ce.is-on{background:rgba(29,158,117,.13);border-top-color:rgba(29,158,117,.55);border-right-color:rgba(29,158,117,.55);border-bottom-color:rgba(29,158,117,.55)}.ce.off{background:rgba(128,128,128,.16);border-left-color:#9a9a9a!important;color:var(--tx)}.ce.off .row{opacity:.55}.ce.off .row *{color:var(--tx)}.ce .xh{font-weight:700;color:#185FA5;font-size:14px;margin-top:8px;border-top:1px solid var(--bd);padding-top:6px}.ce .t1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ce .tm{font-weight:700;white-space:nowrap}
 .ce .tm.no{color:#E24B4A}.ce .ti{font-weight:700}.ce .bg{background:#E24B4A;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
 .ce .t2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:13px}
 .ce .cost{color:var(--mu)}.ce .sw{font:inherit;font-weight:700;font-size:13px;padding:5px 12px;border-radius:14px;border:0;cursor:pointer;color:#fff;background:#1D9E75}
@@ -627,7 +629,7 @@ function cLast(e){const L=e.last;if(!L)return'';const d=new Date(L.date+'T12:00'
  return '<div class="last'+(L.now?' now':'')+'">'+(L.now?'✅ <b>RESULT today</b>: ':'📌 <b>Last time ('+d+')</b>: ')+ce(L.line)+
   '<br><span class="mu">The robot remembers it and uses it in its reports until the next one comes out.</span></div>'}
 function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime(e),id=cKey(e)+'|'+e.date+'|'+e.title;
- d.className='ce k-'+e.kind+(e.big?' big':'')+(on?'':' off');
+ d.className='ce k-'+e.kind+(e.big?' big':'')+(on?' is-on':' off');
  const cost=e.paid?'Report '+(e.cost||'')+(e.kind==='earnings'?' a quarter':''):(e.kind==='reminder'?'your reminder · free':'free · no paid report');
  d.innerHTML='<div class="t1"><span class="tm '+cls+'">'+ce(tm)+'</span><span>'+(FLAG[e.cc]||'')+' '+(ICON[e.kind]||'📅')+'</span><span class="ti">'+ce(e.title)+'</span>'+(e.big?'<span class="bg">BIG</span>':'')+
   ((CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]&&e.kind==='earnings')?'<span class="bg" style="background:#1D9E75">you own it</span>':'')+'</div>'+
@@ -636,7 +638,7 @@ function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime
  if(e.kind==='reminder'){const r=document.createElement('button');r.className='rm';r.textContent='🗑 Delete';
   r.onclick=()=>{if(confirm('Delete this reminder?\n'+e.title)){go('cal remove '+e.id,'',null);if(CPRIV)CPRIV.ev=(CPRIV.ev||[]).filter(x=>x.id!==e.id);cDraw()}};d.querySelector('.t2').appendChild(r)}
  const html=cExplain(e);
- if(html){const det=document.createElement('details');det.innerHTML='<summary>Explain · توضیح</summary><div class="ex">'+html+'</div><div class="ab">'+
+ if(html){const det=document.createElement('div');det.innerHTML='<div class="xh">📖 Explain · توضیح</div><div class="ex">'+html+'</div><div class="ab">'+
    '<button data-l="🔊 Listen EN">🔊 Listen EN</button><button data-l="🔊 گوش بده فارسی">🔊 گوش بده فارسی</button><button>📤 Share</button></div>';
   const ab=det.querySelectorAll('.ab button'),ex=det.querySelector('.ex');
   ab[0].onclick=()=>cSay(ab[0],ex,'en');ab[1].onclick=()=>cSay(ab[1],ex,'fa');ab[2].onclick=()=>cShare(e,ex);d.appendChild(det)}
