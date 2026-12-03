@@ -105,6 +105,8 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn lst" style="--c:#5F5E5A" data-l="parts" title="The 31 parts of the robot, one line each. Opens here, nothing is sent."><b>parts</b><small>The 31 parts, here on the page</small></button>
 <button class="btn lst" style="--c:#185FA5" data-l="manual" title="Robot manual: how the robot works inside (where it runs, when it does what, where the numbers come from). Opens here, nothing is sent."><b>📘 robot manual</b><small>راهنمای ربات · how the robot works inside</small></button>
 <button class="btn" style="--c:#0F6E56" data-w="update now" data-cost="" title="New Help / manual waiting · راهنمای تازه آماده است:
+• DipWise Calendar is now an always-open box that scrolls inside (like your Google Calendar widget): Today first, one line per event, tap it for more.
+• The robot remembers every economy result (jobs, CPI, Fed...) and uses it in its reports until the next one comes out.
 • Old &#x27;first 30 minutes&#x27; method removed: morning report sell/buy prices come only from the bot brain (one sell price, no balanced/patient, no open rule).
 • &#x27;Buy zone&#x27; range removed from the stock page and alerts: one buy number from the bot brain.
 • Old &#x27;BUY ZONE&#x27; message (off since Nov 27) removed completely, also its silent copy and self-check questions.
@@ -251,14 +253,21 @@ h3{font-size:14px;margin:16px 0 6px}
 .sg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sg button,.sg a.ln{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;text-decoration:none}
 .sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
 #sug-box h3{margin:12px 0 4px}</style><button id="chk-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#2F5D50">✅ چک‌لیست پیشنهادها · Suggestions checklist</button>
-<div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span></button>
-<div id="cal-box" hidden></div>
+<div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span><span id="cal-tg" style="float:right;font-size:13px;opacity:.9">⚙ filters · + add ▾</span></button>
+<div id="cal-box"><div id="cal-tools" hidden></div><div id="cal-fl"></div><div id="cal-list"><p class="mu">Loading the calendar...</p></div><div id="cal-ft" class="mu"></div></div>
 <style>
-#cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:6px 0 10px}
+#cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin:6px 0 10px}
+#cal-list{max-height:380px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative}
+#cal-list h3{position:sticky;top:0;z-index:2;background:var(--card);margin:0;padding:8px 0 4px;font-size:16px;border-bottom:1px solid var(--bd)}
+#cal-list h3.td{color:#185FA5}#cal-ft{font-size:11px;margin-top:4px}
+#cal-fl{font-size:13px;margin:2px 0 4px}#cal-fl button{font:inherit;font-size:12px;border:0;border-radius:10px;padding:2px 8px;background:#185FA5;color:#fff;cursor:pointer}
+.ce .row{display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer;min-width:0}
+.ce .row .ti{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.ce .row .ct{font-weight:700;font-size:14px;min-width:58px}.ce .row .ct.no{color:#E24B4A}
+.ce .row .ar{color:var(--mu);font-size:12px}.ce .more{margin-top:4px}.ce .last{font-size:13px;margin-top:6px;padding:5px 8px;border-radius:8px;background:var(--bg)}
+.ce .last.now{border:1px solid #1D9E75}
 #cal-box .cf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#cal-box .cf button{font:inherit;font-size:13px;padding:6px 10px;border-radius:16px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
 #cal-box .cf button.on{background:#185FA5;color:#fff;border-color:#185FA5}
-#cal-box h3{margin:14px 0 4px;font-size:15px;border-bottom:1px solid var(--bd);padding-bottom:3px}
-.ce{border:1px solid var(--bd);border-left:6px solid #888;border-radius:10px;padding:8px 10px;margin:6px 0}
+.ce{border:1px solid var(--bd);border-left:6px solid #888;border-radius:10px;padding:7px 9px;margin:5px 0}
 .ce.k-earnings{border-left-color:#7F77DD}.ce.k-economy{border-left-color:#185FA5}.ce.k-economy.big{border-left-color:#E24B4A}
 .ce.k-holiday{border-left-color:#BA7517}.ce.k-dividend{border-left-color:#1D9E75}.ce.k-reminder{border-left-color:#D4537E}.ce.k-market{border-left-color:#5F5E5A}
 .ce.off{opacity:.62}.ce .t1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ce .tm{font-weight:700;white-space:nowrap}
@@ -470,7 +479,8 @@ document.getElementById('chk-btn').onclick=()=>{const b=document.getElementById(
 
 // ---------- 📅 DipWise Calendar (his order 2026-12-03) ----------
 const CAL_URL='https://ebadypour-dev.github.io/stock-pages/calendar.json';
-let CPUB=null,CPRIV=null,CLOC={},CF='all';
+let CPUB=null,CPRIV=null,CLOC={},CF='all',COPEN=new Set();
+function cTd(n){const d=new Date(Date.now()+(n||0)*86400000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 try{CPRIV=JSON.parse(localStorage.getItem('dw-cal-priv')||'null');CLOC=JSON.parse(localStorage.getItem('dw-cal-loc')||'{}')}catch(e){}
 const ce=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const FLAG={US:'🇺🇸',CA:'🇨🇦'},ICON={earnings:'📊',economy:'📈',holiday:'🏖',dividend:'💵',reminder:'⏰',market:'📆'};
@@ -561,7 +571,7 @@ function cOn(e){const k=e.kind==='earnings'?'e:'+e.tk:'x:'+e.id;if(k in CLOC)ret
  if(!CPRIV)return e.kind!=='earnings';
  return e.kind==='earnings'?(CPRIV.on||[]).includes(e.tk):!(CPRIV.off||[]).includes(k)}
 function cKey(e){return e.kind==='earnings'?'e:'+e.tk:'x:'+e.id}
-function cAll(){const a=((CPUB&&CPUB.events)||[]).concat((CPRIV&&CPRIV.ev)||[]);const t0=new Date().toISOString().slice(0,10);
+function cAll(){const a=((CPUB&&CPUB.events)||[]).concat((CPRIV&&CPRIV.ev)||[]);const t0=cTd(0);
  const key=e=>{const t=e.time&&/M$/.test(e.time)?(()=>{let[h,m]=e.time.replace(/ [AP]M/,'').split(':').map(Number);if(/PM/.test(e.time)&&h<12)h+=12;if(/AM/.test(e.time)&&h==12)h=0;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')})():'00:00';return e.date+' '+t};
  return a.filter(e=>e.date>=t0).sort((x,y)=>key(x)<key(y)?-1:key(x)>key(y)?1:0)}
 function cMine(e){const H=(CPRIV&&CPRIV.hold)||{};const ex=EX[e.type]||{};const m=ex.mode;
@@ -611,7 +621,12 @@ function cToggle(e,btn){const k=cKey(e),on=!cOn(e);
  if(!confirm((on?'Turn ON ':'Turn OFF ')+what+'?\n'+(on?'You get 2 notifications (1 day before + 15 minutes before) and the robot\'s report'+(e.paid?' ('+e.cost+').':'.'):'It stays on the calendar: no notification, no report, no cost.')))return;
  CLOC[k]={on,at:Date.now()};try{localStorage.setItem('dw-cal-loc',JSON.stringify(CLOC))}catch(x){}
  go('cal '+(on?'on ':'off ')+k,'',null);cDraw()}
-function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime(e);
+function cShort(e){if(e.kind==='earnings')return e.known?e.time:e.slot==='before'?'before open':e.slot==='after'?'after close':'TBA';
+ if(e.kind==='holiday')return e.time?'closes '+e.time:'closed';return e.time||'all day'}
+function cLast(e){const L=e.last;if(!L)return'';const d=new Date(L.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ return '<div class="last'+(L.now?' now':'')+'">'+(L.now?'✅ <b>RESULT today</b>: ':'📌 <b>Last time ('+d+')</b>: ')+ce(L.line)+
+  '<br><span class="mu">The robot remembers it and uses it in its reports until the next one comes out.</span></div>'}
+function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime(e),id=cKey(e)+'|'+e.date+'|'+e.title;
  d.className='ce k-'+e.kind+(e.big?' big':'')+(on?'':' off');
  const cost=e.paid?'Report '+(e.cost||'')+(e.kind==='earnings'?' a quarter':''):(e.kind==='reminder'?'your reminder · free':'free · no paid report');
  d.innerHTML='<div class="t1"><span class="tm '+cls+'">'+ce(tm)+'</span><span>'+(FLAG[e.cc]||'')+' '+(ICON[e.kind]||'📅')+'</span><span class="ti">'+ce(e.title)+'</span>'+(e.big?'<span class="bg">BIG</span>':'')+
@@ -625,30 +640,46 @@ function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime
    '<button data-l="🔊 Listen EN">🔊 Listen EN</button><button data-l="🔊 گوش بده فارسی">🔊 گوش بده فارسی</button><button>📤 Share</button></div>';
   const ab=det.querySelectorAll('.ab button'),ex=det.querySelector('.ex');
   ab[0].onclick=()=>cSay(ab[0],ex,'en');ab[1].onclick=()=>cSay(ab[1],ex,'fa');ab[2].onclick=()=>cShare(e,ex);d.appendChild(det)}
+ // his order 2026-12-03: one short line per event like his Google Calendar widget; tap it for the switch, cost and Explain
+ const more=document.createElement('div');more.className='more';while(d.firstChild)more.appendChild(d.firstChild);
+ more.firstChild.remove();const t2=more.querySelector('.t2');if(t2&&e.last)t2.insertAdjacentHTML('afterend',cLast(e));
+ if(tm!==cShort(e))t2.insertAdjacentHTML('beforebegin','<div class="mu" style="font-size:13px">🕒 '+ce(tm)+'</div>');
+ const row=document.createElement('div');row.className='row';
+ row.innerHTML='<span class="ct '+(cShort(e)==='TBA'?'no':'')+'">'+ce(cShort(e))+'</span><span>'+(FLAG[e.cc]||'')+(ICON[e.kind]||'📅')+'</span><span class="ti">'+ce(e.title)+'</span>'+
+  (e.last&&e.last.now?'<span>✅</span>':'')+(e.big?'<span class="bg">BIG</span>':'')+((CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]&&e.kind==='earnings')?'<span class="bg" style="background:#1D9E75">own</span>':'')+
+  '<span>'+(on?'🔔':'🔕')+'</span><span class="ar">'+(COPEN.has(id)?'▲':'▼')+'</span>';
+ more.hidden=!COPEN.has(id);row.onclick=()=>{more.hidden=!more.hidden;more.hidden?COPEN.delete(id):COPEN.add(id);row.querySelector('.ar').textContent=more.hidden?'▼':'▲'};
+ d.appendChild(row);d.appendChild(more);
  return d}
 const CFS=[['all','All · همه'],['on','🔔 ON only'],['US','🇺🇸 US'],['CA','🇨🇦 Canada'],['earnings','📊 Earnings'],['economy','📈 Economy'],['mine','⭐ My stocks']];
 function cPass(e){if(CF==='all')return true;if(CF==='on')return cOn(e);if(CF==='US'||CF==='CA')return e.cc===CF;
  if(CF==='mine')return !!(CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]);if(CF==='economy')return e.kind==='economy'||e.kind==='market';return e.kind===CF}
-function cDraw(){const box=document.getElementById('cal-box');box.innerHTML='';
- const head=document.createElement('div');head.innerHTML='<p class="mu" style="margin:4px 0">🔔 ON = notification 1 day before + 15 minutes before + the robot\'s report. 🔕 OFF = shown only, no cost. Toronto time.<br><span style="direction:rtl;display:block;text-align:right">🔔 روشن = اعلان یک روز قبل و ۱۵ دقیقه قبل + گزارش ربات. 🔕 خاموش = فقط نمایش، بدون هزینه.</span></p>';box.appendChild(head);
- const f=document.createElement('div');f.className='cf';CFS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(CF===k)b.className='on';b.onclick=()=>{CF=k;cDraw()};f.appendChild(b)});box.appendChild(f);
- const add=document.createElement('div');add.id='cal-add';const td=new Date().toISOString().slice(0,10);
+function cTools(){const box=document.getElementById('cal-tools');box.innerHTML='';
+ box.insertAdjacentHTML('beforeend','<p class="mu" style="margin:4px 0">🔔 ON = notification 1 day before + 15 minutes before + the robot\'s report. 🔕 OFF = shown only, no cost. Toronto time. Tap an event to see more.<br><span style="direction:rtl;display:block;text-align:right">🔔 روشن = اعلان یک روز قبل و ۱۵ دقیقه قبل + گزارش ربات. 🔕 خاموش = فقط نمایش، بدون هزینه. روی هر رویداد بزن تا جزئیات باز شود.</span></p>');
+ const f=document.createElement('div');f.className='cf';CFS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(CF===k)b.className='on';b.onclick=()=>{CF=k;cTools();cList(true)};f.appendChild(b)});box.appendChild(f);
+ const add=document.createElement('div');add.id='cal-add';const td=cTd(0);
  add.innerHTML='<b>⏰ + Add</b><input type="date" min="'+td+'" value="'+td+'"><input type="time"><input type="text" placeholder="what to remember (e.g. check NVDA)"><button>Add</button>'+
   '<span class="mu" style="width:100%;font-size:12px">Or in Telegram: remind me Friday 10 am check NVDA · یا در تلگرام بنویس</span>';
  add.querySelector('button').onclick=()=>{const[i1,i2,i3]=add.querySelectorAll('input');const t=i3.value.trim();
   if(!i1.value||!t){alert('Pick a date and type what to remember.');return}
   go('remind '+i1.value+(i2.value?' '+i2.value:'')+' '+t,'',null);
   CPRIV=CPRIV||{hold:{},on:[],off:[],ev:[]};(CPRIV.ev=CPRIV.ev||[]).push({id:'new'+Date.now(),kind:'reminder',type:'reminder',date:i1.value,time:i2.value?new Date('2000-01-01T'+i2.value).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):null,title:t});
-  i3.value='';cDraw()};
- box.appendChild(add);
- const all=cAll().filter(cPass);let day='';
- if(!CPUB)box.insertAdjacentHTML('beforeend','<p class="mu">Loading the calendar...</p>');
- else if(!all.length)box.insertAdjacentHTML('beforeend','<p class="mu">Nothing here.</p>');
+  i3.value='';cList()};
+ box.appendChild(add)}
+function cList(top){const L=document.getElementById('cal-list'),keep=top?0:L.scrollTop;L.innerHTML='';
+ const fl=document.getElementById('cal-fl'),lab=(CFS.find(x=>x[0]===CF)||[])[1];
+ fl.innerHTML=CF==='all'?'':'Showing: <b>'+ce(lab)+'</b> <button>✕ show all</button>';if(CF!=='all')fl.querySelector('button').onclick=()=>{CF='all';cTools();cList(true)};
+ const all=cAll().filter(cPass);let day='';const t0=cTd(0),t1=cTd(1);
+ if(!CPUB)L.innerHTML='<p class="mu">Loading the calendar...</p>';
+ else if(!all.length)L.innerHTML='<p class="mu">Nothing here.</p>';
  all.slice(0,400).forEach(e=>{if(e.date!==day){day=e.date;const h=document.createElement('h3');
-  h.textContent=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'});box.appendChild(h)}
-  box.appendChild(cCard(e))});
- box.insertAdjacentHTML('beforeend','<p class="mu">Updated by the robot: '+ce((CPUB&&CPUB.updated)||'never')+(CPRIV&&CPRIV.at?' · your switches: '+new Date(CPRIV.at*1000).toLocaleString():'')+'</p>')}
-function cBadge(){const t0=new Date().toISOString().slice(0,10),t1=new Date(Date.now()+86400000).toISOString().slice(0,10);
+  const nice=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  h.textContent=(day===t0?'Today, ':day===t1?'Tomorrow, ':'')+nice;if(day===t0)h.className='td';L.appendChild(h)}
+  L.appendChild(cCard(e))});
+ L.scrollTop=keep;
+ document.getElementById('cal-ft').textContent='Updated by the robot: '+((CPUB&&CPUB.updated)||'never').replace('T',' ')+(CPRIV&&CPRIV.at?' · your switches: '+new Date(CPRIV.at*1000).toLocaleString():'')+' · scroll inside the box'}
+function cDraw(){cList()}
+function cBadge(){const t0=cTd(0),t1=cTd(1);
  const n=cAll().filter(e=>(e.date===t0||e.date===t1)&&cOn(e)).length,c=document.getElementById('cal-n');c.textContent=n;c.style.display=n?'':'none'}
 async function cLoad(){
  try{const r=await fetch(CAL_URL+'?t='+Date.now(),{cache:'no-store'});if(r.ok)CPUB=await r.json()}catch(e){}
@@ -657,9 +688,9 @@ async function cLoad(){
    if(!CPRIV||!CPRIV.at||p.at>=CPRIV.at){CPRIV=p;Object.keys(CLOC).forEach(k=>{if(CLOC[k].at<p.at*1000-60000)delete CLOC[k]});
     try{localStorage.setItem('dw-cal-priv',JSON.stringify(p));localStorage.setItem('dw-cal-loc',JSON.stringify(CLOC))}catch(x){}}}}catch(e){}}
  else setTimeout(cLoad,2000);
- if(!document.getElementById('cal-box').hidden)cDraw();cBadge()}
-document.getElementById('cal-btn').onclick=()=>{const b=document.getElementById('cal-box');b.hidden=!b.hidden;if(!b.hidden)cDraw()};
-if(location.hash==='#cal'){document.getElementById('cal-box').hidden=false;setTimeout(()=>document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'}),300)}
+ cList();cBadge()}
+document.getElementById('cal-btn').onclick=()=>{const b=document.getElementById('cal-tools');b.hidden=!b.hidden;if(!b.hidden)cTools();document.getElementById('cal-tg').textContent=b.hidden?'⚙ filters · + add ▾':'close ▴'};
+if(location.hash==='#cal')setTimeout(()=>document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'}),300);
 cLoad();setInterval(cLoad,180000);
 
 document.querySelectorAll('.btn:not(.lst)').forEach(b=>b.onclick=()=>go(b.dataset.w,b.dataset.cost,b));
