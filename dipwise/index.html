@@ -1988,7 +1988,17 @@ function sAsk(word,msg,b){if(!confirm('Are you sure?\n'+msg))return;go(word,'',b
 // his ask 2026-12-03: the explain button must bring the suggestion INTO the chat. A link to an existing chat cannot carry text,
 // so the tap copies a ready message (number, title, full text); in the chat he only pastes and sends.
 function sAskText(it){return 'پیشنهاد '+it.no+' ربات (DipWise، جعبهٔ پیشنهادها). به فارسی ساده توضیح بده یعنی چه و من چه کار باید بکنم؛ بعد بپرس بله یا نه:\n\n'+(it.title||'')+'\n\n'+(it.text||'')}
-function sCopy(t){try{const x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}}
+// his report 2026-12-03 'it does not copy': copying while the phone jumps to the Claude app fails, so it is 2 taps now:
+// 1) 📋 Copy (waits until the phone says it is copied)  2) 💬 Open the chat. If the phone refuses, the text shows, selected, to copy by hand.
+function sCopy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>sCopyOld(t));return Promise.resolve(sCopyOld(t))}
+function sCopyOld(t){try{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(x);x.focus();x.select();x.setSelectionRange(0,t.length);const ok=document.execCommand('copy');x.remove();return ok}catch(e){return false}}
+function sExplain(it,d,bt){const q=sAskText(it),c=document.createElement('button'),o=document.createElement('a'),h=document.createElement('p');
+ c.className='ok';c.textContent='📋 ۱. کپی متن · Copy';o.className='ln';o.href=it.link;o.target='_blank';o.textContent='💬 ۲. باز کردن چت · Open chat';o.style.display='none';
+ h.className='mu';h.dir='rtl';h.style.fontSize='13px';h.textContent='اول «کپی» را بزن، بعد «باز کردن چت». در چت انگشت را نگه دار، Paste بزن و بفرست.';
+ c.onclick=()=>sCopy(q).then(ok=>{o.style.display='';if(ok){c.textContent='✔ کپی شد · Copied';h.textContent='حالا «باز کردن چت» را بزن. در چت: انگشت را نگه دار ← Paste ← بفرست.'}
+  else{h.textContent='گوشی اجازهٔ کپی نداد. متن پایین را نگه دار ← Select all ← Copy، بعد «باز کردن چت».';const ta=document.createElement('textarea');ta.value=q;ta.readOnly=true;
+   ta.style.cssText='width:100%;height:120px;font:13px system-ui;margin-top:6px';d.appendChild(ta);ta.focus();ta.select()}});
+ bt.appendChild(c);bt.appendChild(o);d.appendChild(h)}
 function sCard(it,old){const d=document.createElement('div');const k=it.kind||'';
  d.className='sg '+(old?'old':it.no?'st':k==='add'?'':k==='drop'?'dr':'rm');
  const t=it.no?('پیشنهاد '+it.no+' · '+esc(it.area||'')+' — '+esc(it.title||'')):(esc(SUG_FA[k]||k)+': '+(window.dwMini?dwMini(it.sym):'')+esc(String(it.sym||'').split(':').pop())+' · '+esc(it.name||''));
@@ -1997,7 +2007,7 @@ function sCard(it,old){const d=document.createElement('div');const k=it.kind||''
   (it.text?'<pre style="white-space:pre-wrap;font:13px system-ui">'+esc(it.text)+'</pre>':'')+
   (!it.no&&it.sym&&window.dwAbout?dwAbout(it.sym):'');
  const bt=document.createElement('div');bt.className='bt';d.appendChild(bt);
- if(it.link){const a=document.createElement('a');a.className='ln';a.href=it.link;a.target='_blank';a.textContent=it.no?'📋 Open / explain':'Open the check';bt.appendChild(a);if(it.no){const q=sAskText(it),h=document.createElement('p');h.className='mu';h.dir='rtl';h.style.fontSize='13px';h.textContent='با زدن دکمه، متن این پیشنهاد کپی می‌شود. در چت، انگشت را نگه دار، Paste بزن و بفرست.';a.onclick=()=>{sCopy(q);h.textContent='✔ کپی شد. در چت: انگشت را نگه دار ← Paste ← بفرست.'};d.appendChild(h)}}
+ if(it.link&&!it.no){const a=document.createElement('a');a.className='ln';a.href=it.link;a.target='_blank';a.textContent='Open the check';bt.appendChild(a)}if(it.link&&it.no)sExplain(it,d,bt);
  if(old||it.no)return d;   // his order 2026-12-02: strategy cards have NO OK / Reject: explain in the chat, then it leaves when done
  const id=it.no?String(it.no):String(it.sym),name=it.no?('suggestion '+it.no):String(it.sym).split(':').pop();
  const ok=document.createElement('button');ok.className='ok';
