@@ -115,6 +115,7 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn lst" style="--c:#5F5E5A" data-l="parts" title="The 31 parts of the robot, one line each. Opens here, nothing is sent."><b>parts</b><small>The 31 parts, here on the page</small></button>
 <button class="btn lst" style="--c:#185FA5" data-l="manual" title="Robot manual: how the robot works inside (where it runs, when it does what, where the numbers come from). Opens here, nothing is sent."><b>📘 robot manual</b><small>راهنمای ربات · how the robot works inside</small></button>
 <button class="btn" style="--c:#0F6E56" data-w="update now" data-cost="" title="New Help / manual waiting · راهنمای تازه آماده است:
+• Calendar box now shows 3 lines; ▼ show all opens the whole list, ▲ show less closes it.
 • DipWise Calendar is now an always-open box that scrolls inside (like your Google Calendar widget): Today first, one line per event, tap it for more.
 • The robot remembers every economy result (jobs, CPI, Fed...) and uses it in its reports until the next one comes out.
 • Calendar: ON events are green, OFF are gray; one tap opens the switch and the whole explanation.
@@ -170,7 +171,8 @@ h3{font-size:14px;margin:16px 0 6px}
 • Market news stays on DipWise Monday to Friday (one button per day, newest on top), not cleared at midnight.
 • Friday after the close: week summary (Gemini, Farsi + English), on top until Monday 4 AM; last weekday of the month: month summary (2 days on top).
 • New 🗂 Archive in ⚙️ Settings: every week and month summary, kept forever.
-• DipWise 💡 box: the &quot;Removed suggestions&quot; part is gone; a rejected suggestion simply leaves the box (the bot still won&#x27;t suggest it again soon)."><b>🔄 update now</b><small>همه‌چیز به‌روز · everything up to date</small><span class="newdoc">● new help · راهنمای تازه</span><i class=free>free</i></button></div>
+• DipWise 💡 box: the &quot;Removed suggestions&quot; part is gone; a rejected suggestion simply leaves the box (the bot still won&#x27;t suggest it again soon).
+• Share / Ask AI button no longer covers the last sentence: every page now has empty space at the bottom."><b>🔄 update now</b><small>همه‌چیز به‌روز · everything up to date</small><span class="newdoc">● new help · راهنمای تازه</span><i class=free>free</i></button></div>
 <ul class="list" id="l-help" hidden><li><b>check my</b> One stock I own</li><li><b>deep check</b> Is this stock a good buy now? (all AI steps with Opus)</li><li><b>add</b> Put a stock on List 1</li><li><b>morning report</b> The whole report, everything</li><li><b>my holdings</b> All my holdings</li><li><b>day report</b> Wealthsimple Day Report: what I sold and bought today, money in, money back, profit</li><li><b>parts</b> the 31 parts below</li><li style='list-style:none;margin-top:10px'><b>💵 خرج هوش مصنوعی · AI costs</b> (as of Dec 1 2026)</li><li dir='rtl'>خرج ربات در ماه (دلار آمریکا، بدون مالیات؛ با مالیات حدود ۱۵٪ بیشتر). فرق فقط در مدلِ قضاوت خبرهاست:</li><li dir='rtl'><b>Haiku</b> (الان): قضاوت خبر حدود ۰.۵ · کل ربات حدود <b>۶</b> دلار</li><li dir='rtl'><b>Sonnet</b>: قضاوت خبر حدود ۱۰.۵ · کل ربات حدود <b>۱۶</b> دلار</li><li dir='rtl'><b>Opus</b>: قضاوت خبر حدود ۲۶ · کل ربات حدود <b>۳۲</b> دلار</li><li dir='rtl'>حدود ۹۸٪ خرج خودکار است (بیشترش نظر Claude روی هشدارها و سفارش‌ها در طول روز). کارهایی که خودت می‌خواهی حدود ۲۲ سنت در ماه. جمینای رایگان است.</li><li>Bot AI cost per month (USD, before ~15% tax); only the news-judging model changes it: <b>Haiku</b> (now) ~0.5 news, ~<b>6</b> total · <b>Sonnet</b> ~10.5 news, ~<b>16</b> total · <b>Opus</b> ~26 news, ~<b>32</b> total. About 98% is automatic; your own commands ~0.22. Gemini is free.</li>
 <li style='list-style:none;margin-top:10px'><b>🧠 روانشناسی · Psychology — وقتی می‌ترسی، قدم‌به‌قدم</b></li>
 <li dir='rtl'>۱) در DipWise پایین برو تا بخش <b>«🧠 روانشناسی · Psychology»</b>. ۲) دکمهٔ بالایی <b>«قبل از معامله · Before a trade»</b> را بزن. ۳) اسم سهم را بنویس (مثلاً goog)، به سؤال‌های کوتاه جواب بده، بفرست. ۴) چند دقیقه بعد جواب در بخش <b>Answers</b> همین صفحه و به‌صورت پیام روی گوشی می‌آید؛ روی <b>Open the page</b> بزن. ۵) در صفحهٔ باز شده، <b>بالاتر از همه</b>: نمودار امروز (آبی = قیمت، خاکستری = Nasdaq، خط‌چین سبز = limit فروش تو، خط‌چین خاکستری = قیمت خریدت)، زیرش کادر آبی <b>«🔴 زنده · الان»</b> (الان در برابر ۱، ۲، ۳ ساعت پیش، جهت، Nasdaq کنارش، فاصله تا limit، سود)، بعد عقربهٔ سبز/زرد/قرمز. رایگان، فقط همان یک سهم.</li>
@@ -266,11 +268,12 @@ h3{font-size:14px;margin:16px 0 6px}
 .sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
 #sug-box h3{margin:12px 0 4px}</style><button id="chk-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#2F5D50">✅ چک‌لیست پیشنهادها · Suggestions checklist</button>
 <div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span><span id="cal-tg" style="float:right;font-size:13px;opacity:.9">⚙ filters · + add ▾</span></button>
-<div id="cal-box"><div id="cal-tools" hidden></div><div id="cal-fl"></div><div id="cal-list"><p class="mu">Loading the calendar...</p></div><div id="cal-ft" class="mu"></div></div>
+<div id="cal-box"><div id="cal-tools" hidden></div><div id="cal-fl"></div><div id="cal-list"><p class="mu">Loading the calendar...</p></div><button id="cal-more" hidden>▼ همه · show all</button><div id="cal-ft" class="mu"></div></div>
 <style>
 #cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin:6px 0 10px}
 #cal-list{max-height:380px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative}
 #cal-list h3{position:sticky;top:0;z-index:2;background:var(--card);margin:0;padding:8px 0 4px;font-size:16px;border-bottom:1px solid var(--bd)}
+#cal-more{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;margin:4px 0 0;padding:6px;border:0;border-radius:10px;background:var(--bg);color:#185FA5;cursor:pointer}
 #cal-list h3.td{color:#185FA5}#cal-ft{font-size:11px;margin-top:4px}
 #cal-fl{font-size:13px;margin:2px 0 4px}#cal-fl button{font:inherit;font-size:12px;border:0;border-radius:10px;padding:2px 8px;background:#185FA5;color:#fff;cursor:pointer}
 .ce .row{display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer;min-width:0}
@@ -689,7 +692,7 @@ function cCard(e){const d=document.createElement('div'),on=cOn(e),[tm,cls]=cTime
  row.innerHTML='<span class="ct '+(cShort(e)==='TBA'?'no':'')+'">'+ce(cShort(e))+'</span><span>'+(FLAG[e.cc]||'')+(ICON[e.kind]||'📅')+'</span><span class="ti">'+ce(e.title)+'</span>'+
   (e.last&&e.last.now?'<span>✅</span>':'')+(e.big?'<span class="bg">BIG</span>':'')+((CPRIV&&CPRIV.hold&&CPRIV.hold[e.tk]&&e.kind==='earnings')?'<span class="bg" style="background:#1D9E75">own</span>':'')+
   '<span>'+(on?'🔔':'🔕')+'</span><span class="ar">'+(COPEN.has(id)?'▲':'▼')+'</span>';
- more.hidden=!COPEN.has(id);row.onclick=()=>{more.hidden=!more.hidden;more.hidden?COPEN.delete(id):COPEN.add(id);row.querySelector('.ar').textContent=more.hidden?'▼':'▲'};
+ more.hidden=!COPEN.has(id);row.onclick=()=>{more.hidden=!more.hidden;more.hidden?COPEN.delete(id):COPEN.add(id);row.querySelector('.ar').textContent=more.hidden?'▼':'▲';if(!more.hidden&&!CBIG){CBIG=true;cFit()}};
  d.appendChild(row);d.appendChild(more);
  return d}
 const CFS=[['all','All · همه'],['on','🔔 ON only'],['US','🇺🇸 US'],['CA','🇨🇦 Canada'],['earnings','📊 Earnings'],['economy','📈 Economy'],['mine','⭐ My stocks']];
@@ -717,8 +720,13 @@ function cList(top){const L=document.getElementById('cal-list'),keep=top?0:L.scr
   const nice=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   h.textContent=(day===t0?'Today, ':day===t1?'Tomorrow, ':'')+nice;if(day===t0)h.className='td';L.appendChild(h)}
   L.appendChild(cCard(e))});
- L.scrollTop=keep;
+ L.scrollTop=keep;cFit();
  document.getElementById('cal-ft').textContent='Updated by the robot: '+((CPUB&&CPUB.updated)||'never').replace('T',' ')+(CPRIV&&CPRIV.at?' · your switches: '+new Date(CPRIV.at*1000).toLocaleString():'')+' · scroll inside the box'}
+let CBIG=false;  // his order 2026-12-03: box shows 3 lines; ▼ opens the whole list, ▲ closes it again
+function cFit(){const L=document.getElementById('cal-list'),b=document.getElementById('cal-more'),c=L.querySelectorAll('.ce');
+ b.hidden=c.length<=3;if(CBIG||c.length<=3){L.style.maxHeight=CBIG?'75vh':'';b.textContent='▲ کمتر · show less';if(!CBIG)L.style.maxHeight='';return}
+ L.style.maxHeight=(c[3].offsetTop-3)+'px';b.textContent='▼ همه · show all ('+c.length+')'}
+document.getElementById('cal-more').onclick=()=>{CBIG=!CBIG;cFit();if(!CBIG){document.getElementById('cal-list').scrollTop=0;document.getElementById('cal-btn').scrollIntoView({behavior:'smooth'})}};
 function cDraw(){cList()}
 function cBadge(){const t0=cTd(0),t1=cTd(1);
  const n=cAll().filter(e=>(e.date===t0||e.date===t1)&&cOn(e)).length,c=document.getElementById('cal-n');c.textContent=n;c.style.display=n?'':'none'}
