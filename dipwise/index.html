@@ -243,7 +243,8 @@ h3{font-size:14px;margin:16px 0 6px}
 .sg.dr{border-left-color:#BA7517}.sg.st{border-left-color:#7F77DD}.sg.old{opacity:.7;border-left-color:#888}.sg b{font-size:16px}.sg p{margin:4px 0;font-size:14px}
 .sg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sg button,.sg a.ln{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;text-decoration:none}
 .sg .ok{background:#1D9E75;color:#fff}.sg .no{background:#E24B4A;color:#fff}.sg a.ln{background:#378ADD;color:#fff}
-#sug-box h3{margin:12px 0 4px}</style><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span></button>
+#sug-box h3{margin:12px 0 4px}</style><button id="chk-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#2F5D50">✅ چک‌لیست پیشنهادها · Suggestions checklist</button>
+<div id="chk-box" hidden style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:6px 0 10px"></div><button id="cal-btn" class="mpin" style="width:100%;text-align:left;border:0;cursor:pointer;background:#185FA5;position:relative">📅 تقویم · Calendar<span id="cal-n" class="tn" style="display:none"></span></button>
 <div id="cal-box" hidden></div>
 <style>
 #cal-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:6px 0 10px}
@@ -448,6 +449,17 @@ sLoad();setInterval(sLoad,120000);
 (function(){const a=new URLSearchParams(location.search).get('add');if(!a)return;let n=0;
  const iv=setInterval(()=>{if(++n>600){clearInterval(iv);return}if(!TOPIC)return;clearInterval(iv);
   history.replaceState(null,'',location.pathname);sAsk('add '+a,'Add '+a.split(':').pop()+' to List 1?',null)},500)})();
+
+const CHK_URL='https://ebadypour-dev.github.io/stock-pages/checklist.json';
+const CHK_MARK={open:'☐ باز',done:'✔ انجام شد',no:'✖ نه'};const CHK_COL={open:'#BA7517',done:'#1D9E75',no:'#888'};
+function cDraw(j){const b=document.getElementById('chk-box');b.innerHTML='';const rs=(j&&j.rows)||[];
+ if(!rs.length){b.innerHTML='<p class="mu">Nothing yet.</p>';return}
+ rs.forEach(r=>{const d=document.createElement('div');d.style.cssText='border-left:5px solid '+CHK_COL[r.status]+';padding:6px 10px;margin:6px 0';
+  d.innerHTML='<b style="color:'+CHK_COL[r.status]+'">'+CHK_MARK[r.status]+'</b> · '+esc(r.title)+' <span class="mu">'+esc(r.date)+'</span>'+(r.note?'<p class="mu" style="margin:2px 0;font-size:13px">'+esc(r.note)+'</p>':'');
+  b.appendChild(d)});
+ const p=document.createElement('p');p.className='mu';p.textContent='Updated: '+((j&&j.updated)||'never');b.appendChild(p)}
+document.getElementById('chk-btn').onclick=()=>{const b=document.getElementById('chk-box');b.hidden=!b.hidden;
+ if(!b.hidden)fetch(CHK_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cDraw).catch(()=>{b.innerHTML='<p class="mu">Not loaded: no internet?</p>'})};
 
 // ---------- 📅 DipWise Calendar (his order 2026-12-03) ----------
 const CAL_URL='https://ebadypour-dev.github.io/stock-pages/calendar.json';
