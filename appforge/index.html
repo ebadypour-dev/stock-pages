@@ -44,6 +44,14 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 .msg{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg)}.msg a{color:#185FA5;font-weight:700}
 .ok{color:#1D9E75;font-weight:700}
 .std{font-size:13px;margin:2px 0 6px;padding:3px 8px;border-radius:8px;background:var(--bg);display:inline-flex;gap:6px;align-items:center}.pv{background:#1D9E75;color:#fff;border-radius:6px;padding:0 8px;font-weight:700}.pv.no{background:transparent;border:1px dashed var(--mu);min-width:90px;display:inline-block}.bad{color:#E24B4A;font-weight:700}
+/* 📅 CALENDAR: its own standard STD-03 (his order 2026-12-07: the calendar is different from every other box; its look will change
+   later, so it never shares the STD-02 code). C1 = the calendar box: shows 6 lines (a day title counts as a line), scrolls inside. */
+.cal-sec{border:2px solid #185FA5}.cal-sec>h2.top{margin:0 0 6px;font-size:19px;color:#185FA5}
+.cbox{position:relative;overflow-y:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;padding-right:12px}
+.cbox h3{position:sticky;top:0;z-index:2;background:var(--card);margin:0;padding:8px 0 4px;font-size:16px;border-bottom:1px solid var(--bd)}
+.cbox h3.td{color:#185FA5}.cbox .cl{display:flex;gap:8px;padding:9px 2px;border-bottom:1px solid var(--bd);font-size:15px}.cbox .cl b{flex:1;font-weight:600}
+.cwrap{position:relative}.cwrap .rtrack,.cwrap .rfade{display:block}
+.cmore{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;margin:4px 0 0;padding:6px;border:0;border-radius:10px;background:var(--bg);color:#185FA5;cursor:pointer}.cmore[hidden]{display:none}.cmore.open{position:sticky;bottom:8px;z-index:3;box-shadow:0 -2px 10px rgba(0,0,0,.35)}
 </style></head><body>
 <header>⚒️ AppForge<small>کارگاه ساخت اپ · one sample of every behaviour (B1, B2...) · nothing is sent anywhere, free</small></header>
 
@@ -93,13 +101,11 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <p class="what">Shows 3 lines and scrolls inside; a blue bar on the right shows where you are. "show all" opens everything, "show less" (floating while open) makes it small again.</p>
 <div class="roll" id="r7"></div></div>
 
-<!-- 8 -->
-<div class="s"><h2><span class="n">B8</span>تقویم · Calendar line</h2><div class="std"><b>AF-08</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
-<p class="fa what">هر رویداد یا یادآور یک خط کوتاه است که با زدن باز می‌شود و متن کامل را نشان می‌دهد؛ داخلش کلید 🔔 ON/OFF و دکمهٔ Delete است. هر دو قبل از انجام می‌پرسند «مطمئنی؟» (B11).</p>
-<p class="what">Each event or reminder is a short line; tap it to see the whole text, an ON/OFF switch and Delete. Both ask "Are you sure?" first (B11).</p>
-<div class="ev" id="e8"><div class="r"><span>6:00 PM</span><span>⏰</span><b>Test reminder · یادآور آزمایشی</b><span id="e8a">▼</span></div>
-<div id="e8m" hidden style="margin-top:8px"><div class="fa" style="background:#FFF3C4;color:#3a2a00;border-radius:8px;padding:8px">⏰ یادآور · REMINDER<br>This is the whole text of the reminder.</div>
-<div style="display:flex;gap:8px;margin-top:8px"><button class="sw" id="sw8">🔔 ON</button><button class="btn rd" id="d8" style="padding:6px 12px">🗑 Delete</button></div></div></div></div>
+<!-- 13 -->
+<div class="s"><h2><span class="n">B13</span>جعبهٔ اسکرولی با عنوان · Scroll box with title lines</h2><div class="std"><b>AF-13</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress (STD-02 RULE 1b)</small></div>
+<p class="fa what">مثل B7، ولی خط عنوان (مثلاً تاریخ یک روز) خط اضافه است و حساب نمی‌شود: همیشه ۳ مورد واقعی دیده می‌شود، هر چند تا عنوان هم که بینشان باشد.</p>
+<p class="what">Like B7, but a title line (e.g. a day's date) is an extra line and is not counted: 3 real items always show, however many titles are between them.</p>
+<div class="roll" id="r13"></div></div>
 
 <!-- 9 -->
 <div class="s"><h2><span class="n">B9</span>دکمه‌های انتخاب · Choice buttons</h2><div class="std"><b>AF-09</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
@@ -118,6 +124,26 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <p class="fa what">یک پنجرهٔ کوچک روی صفحه می‌آید: یا می‌پرسد «مطمئنی؟» (قبل از پاک کردن یا روشن و خاموش کردن)، یا می‌خواهد چیزی تایپ کنی (مثلاً یک اسم تازه).</p>
 <p class="what">A small box comes over the page: it asks "Are you sure?" (before delete or ON/OFF), or asks you to type something (like a new name).</p>
 <button class="btn" id="b11a">❓ مطمئنی؟ · Are you sure?</button> <button class="btn" id="b11b">✏️ تایپ · Type a name</button> <span id="b11s" class="what"></span></div>
+
+<!-- 📅 CALENDAR SECTION: standard STD-03, separate from every other box -->
+<div class="s cal-sec"><h2 class="top">📅 تقویم · Calendar</h2>
+<p class="fa what">تقویم استاندارد جدای خودش را دارد (STD-03) و از قانون «۳ خط» بقیهٔ جعبه‌ها پیروی نمی‌کند، چون ظاهرش بعداً عوض می‌شود.</p>
+<p class="what">The calendar has its own standard (STD-03), separate from the "3 lines" rule of the other boxes, because its look will change later.</p>
+
+<div class="s"><h2><span class="n">C1</span>جعبهٔ تقویم ۶ رویدادی · Calendar box, 6 events</h2><div class="std"><b>STD-03 · AF-12</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<p class="fa what">همیشه ۶ رویداد نشان می‌دهد؛ عنوان روز (تاریخ) خط اضافه است و حساب نمی‌شود. داخلش با انگشت بالا و پایین می‌رود. عنوان روز بالای جعبه می‌چسبد. «show all» همه را باز می‌کند، «show less» (وقتی باز است شناور) دوباره ۶ رویدادی‌اش می‌کند.</p>
+<p class="what">Always shows 6 events; a day title (the date) is an extra line and is not counted. Scrolls inside. The day title sticks to the top of the box. "show all" opens everything, "show less" (floating while open) makes it 6 events again.</p>
+<div class="cbox" id="cal1"></div></div>
+
+<!-- 8 (calendar line: part of the calendar section since 2026-12-07) -->
+<div class="s"><h2><span class="n">B8</span>تقویم · Calendar line</h2><div class="std"><b>AF-08</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<p class="fa what">هر رویداد یا یادآور یک خط کوتاه است که با زدن باز می‌شود و متن کامل را نشان می‌دهد؛ داخلش کلید 🔔 ON/OFF و دکمهٔ Delete است. هر دو قبل از انجام می‌پرسند «مطمئنی؟» (B11).</p>
+<p class="what">Each event or reminder is a short line; tap it to see the whole text, an ON/OFF switch and Delete. Both ask "Are you sure?" first (B11).</p>
+<div class="ev" id="e8"><div class="r"><span>6:00 PM</span><span>⏰</span><b>Test reminder · یادآور آزمایشی</b><span id="e8a">▼</span></div>
+<div id="e8m" hidden style="margin-top:8px"><div class="fa" style="background:#FFF3C4;color:#3a2a00;border-radius:8px;padding:8px">⏰ یادآور · REMINDER<br>This is the whole text of the reminder.</div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="sw" id="sw8">🔔 ON</button><button class="btn rd" id="d8" style="padding:6px 12px">🗑 Delete</button></div></div></div></div>
+
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -139,6 +165,7 @@ $('b3').onclick=()=>{$('o3').hidden=!$('o3').hidden};
 $('b5').onclick=()=>{$('o5').hidden=!$('o5').hidden;if(!$('o5').hidden)dwRoll($('r5'));$('b5a').textContent=$('o5').hidden?'▼':'▲'};
 // 7: the 3-line box, same look as STD-02 RULE 1
 for(let i=1;i<=8;i++)$('r5').insertAdjacentHTML('beforeend','<div>Line '+i+' · خط '+i+'</div>');
+['Monday · دوشنبه','Tuesday · سه‌شنبه','Wednesday · چهارشنبه'].forEach((d,k)=>{$('r13').insertAdjacentHTML('beforeend','<div class="hd" style="font-weight:700;color:#185FA5">'+d+'</div>');for(let i=1;i<=(k?3:1);i++)$('r13').insertAdjacentHTML('beforeend','<div>Item '+(k+1)+'.'+i+' · مورد</div>')});
 for(let i=1;i<=30;i++)$('r7').insertAdjacentHTML('beforeend','<div>☐ Line '+i+' · خط '+i+'</div>');
 $('e8').querySelector('.r').onclick=()=>{$('e8m').hidden=!$('e8m').hidden;$('e8a').textContent=$('e8m').hidden?'▼':'▲'};
 $('sw8').onclick=()=>{const on=$('sw8').classList.contains('off');if(!confirm((on?'Turn ON':'Turn OFF')+' this reminder?'))return;
@@ -154,12 +181,12 @@ let t0='auto';try{t0=localStorage.getItem('af-theme')||'auto'}catch(x){}theme(t0
 
 </script>
 <script>/* B7 = STD-02 RULE 1, the approved code, unchanged */(function(){function fit(el){const b=el._rb;el.style.maxHeight='';const its=[...el.querySelectorAll(':scope>*:not(script):not(style),:scope>.grid>*')]
- .filter(x=>!x.classList.contains('grid')&&x.offsetParent!==null);const tops=[...new Set(its.map(x=>x.offsetTop))].sort((p,q)=>p-q);
+ .filter(x=>!x.classList.contains('grid')&&!x.classList.contains('hd')&&x.offsetParent!==null);/* his order 2026-12-07: a title line (.hd, e.g. a date) is EXTRA: 3 real items always show */const tops=[...new Set(its.map(x=>x.offsetTop))].sort((p,q)=>p-q);
  /* fix 2026-12-05 (his report): after "show all" a finger in the MIDDLE of the box could not move the page (only the side could):
     the open box was still a scroll area that kept the finger. Open = a normal part of the page; 3 lines = scroll area again. */
  el.style.overflowY=el._big?'visible':'';b.classList.toggle('open',!!el._big);
  b.hidden=tops.length<=3;if(b.hidden)return;if(el._big){el.style.maxHeight='none';b.textContent='▲ کمتر · show less';return}/* open = everything shown, no inner scroll */
- el.style.maxHeight=(tops[3]-4)+'px';b.textContent='▼ همه · show all ('+tops.length+')'}
+ const c4=its.find(x=>x.offsetTop===tops[3]),ph=c4&&c4.previousElementSibling;el.style.maxHeight=((ph&&ph.classList.contains('hd')?ph.offsetTop:tops[3])-4)+'px';b.textContent='▼ همه · show all ('+tops.length+')'}
  // his yes 2026-12-03: a thin bar on the right shows where you are, and the bottom fades while more is below (so he sees it scrolls)
  function bar(el){const w=el._rw;if(!w)return;const t=w.querySelector('.rtrack'),th=t.firstChild,f=w.querySelector('.rfade');
   const more=el.scrollHeight>el.clientHeight+2;t.hidden=!more;f.hidden=!more||el.scrollTop+el.clientHeight>=el.scrollHeight-4;if(!more)return;
@@ -175,5 +202,24 @@ let t0='auto';try{t0=localStorage.getItem('af-theme')||'auto'}catch(x){}theme(t0
  // 2026-12-05: a box filled LATER (e.g. the ✅ Suggestions checklist, loaded when tapped) calls dwRoll(box) after drawing
  window.dwRoll=el=>{if(!el._rb)setup(el);else{fit(el);bar(el)}};
  addEventListener('resize',()=>document.querySelectorAll('.roll').forEach(el=>{fit(el);bar(el)}))})();</script>
-<script>dwRoll(document.getElementById('r7'))</script>
+<script>dwRoll(document.getElementById('r7'));dwRoll(document.getElementById('r13'))</script>
+<script>/* C1 = STD-03 calendar box (its own code, never the STD-02 code): 6 lines */(function(){const LINES=6;
+ function lines(el){return [...el.querySelectorAll(':scope>.cl')].filter(x=>x.offsetParent!==null)}   /* his order 2026-12-07: a day title is EXTRA, never counted */
+ function fit(el){const b=el._cb;el.style.maxHeight='';const ls=lines(el);el.style.overflowY=el._big?'visible':'';b.classList.toggle('open',!!el._big);
+  b.hidden=ls.length<=LINES;if(b.hidden)return;if(el._big){el.style.maxHeight='none';b.textContent='▲ کمتر · show less';return}
+  const cut=ls[LINES].previousElementSibling&&ls[LINES].previousElementSibling.tagName==='H3'?ls[LINES].previousElementSibling:ls[LINES];el.style.maxHeight=(cut.offsetTop+22)+'px';/* a peek of the next line sits under the fade, so the 6th event stays clear */b.textContent='▼ همه · show all ('+ls.length+')'}
+ function bar(el){const w=el._cw,t=w.querySelector('.rtrack'),th=t.firstChild,f=w.querySelector('.rfade');const more=el.scrollHeight>el.clientHeight+2;
+  t.hidden=!more;f.hidden=!more||el.scrollTop+el.clientHeight>=el.scrollHeight-4;if(!more)return;
+  const h=Math.max(24,el.clientHeight*el.clientHeight/el.scrollHeight);th.style.height=h+'px';th.style.top=((el.clientHeight-h)*el.scrollTop/(el.scrollHeight-el.clientHeight))+'px'}
+ window.calBox=el=>{if(!el._cb){const b=document.createElement('button');b.className='cmore';b.hidden=true;el._cb=b;const w=document.createElement('div');w.className='cwrap';
+  el.before(w);w.appendChild(el);w.insertAdjacentHTML('beforeend','<div class="rtrack" hidden><div></div></div><div class="rfade" hidden></div>');el._cw=w;w.after(b);
+  el.addEventListener('scroll',()=>bar(el),{passive:true});b.onclick=e=>{e.stopPropagation();el._big=!el._big;fit(el);if(!el._big){el.scrollTop=0;w.scrollIntoView({block:'nearest',behavior:'smooth'})}bar(el)}}
+  fit(el);bar(el)};
+ addEventListener('resize',()=>document.querySelectorAll('.cbox').forEach(el=>{fit(el);bar(el)}))})();
+(function(){const days=[['امروز · Today',[['8:30 AM','🇺🇸','US jobs report · آمار شغل'],['4:00 PM','🇺🇸','MU · Micron earnings']]],
+ ['فردا · Tomorrow',[['5:00 AM','🇺🇸','GME · GameStop earnings'],['10:00 AM','🇨🇦','Bank of Canada rate decision'],['','🇺🇸','AVGO · Broadcom earnings']]],
+ ['Wednesday',[['8:30 AM','🇺🇸','US inflation (CPI)'],['','🇨🇦','DOL · Dollarama earnings']]],['Thursday',[['2:00 PM','🇺🇸','US Fed interest-rate decision'],['','🇺🇸','US jobless claims']]],
+ ['Friday',[['','🇺🇸','Options expiry'],['⏰ 10:00 AM','','Test reminder · یادآور آزمایشی']]]];
+ const el=document.getElementById('cal1');days.forEach(([d,evs],i)=>{el.insertAdjacentHTML('beforeend','<h3'+(i?'':' class="td"')+'>'+d+'</h3>');
+  evs.forEach(([t,f,n])=>el.insertAdjacentHTML('beforeend','<div class="cl"><span style="min-width:72px">'+(t||'—')+'</span><span>'+f+'</span><b>'+n+'</b><span>🔔</span></div>'))});calBox(el)})();</script>
 </body></html>
