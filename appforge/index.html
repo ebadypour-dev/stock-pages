@@ -52,8 +52,14 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 .cbox h3.td{color:#185FA5}.cbox .cl{display:flex;gap:8px;padding:9px 2px;border-bottom:1px solid var(--bd);font-size:15px}.cbox .cl b{flex:1;font-weight:600}
 .cwrap{position:relative}.cwrap .rtrack,.cwrap .rfade{display:block}
 .cmore{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;margin:4px 0 0;padding:6px;border:0;border-radius:10px;background:var(--bg);color:#185FA5;cursor:pointer}.cmore[hidden]{display:none}.cmore.open{position:sticky;bottom:8px;z-index:3;box-shadow:0 -2px 10px rgba(0,0,0,.35)}
+/* his yes 2026-12-07: what still needs his test is easy to see: orange TEST ME label + a "To test" box at the top */
+.pv.tst{background:#E8590C;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700}
+#totest{background:#FFF1E6;border:2px solid #E8590C;border-radius:14px;padding:10px 12px;margin:0 0 14px;color:#3a1c00}
+#totest h2{margin:0 0 6px;font-size:17px;color:#C2410C}#totest .roll>a{display:block;padding:8px 4px;border-bottom:1px solid #f3c7a6;color:#3a1c00;text-decoration:none;font-weight:600}#totest a:last-child{border-bottom:0}
+.s.flash{box-shadow:0 0 0 3px #E8590C}
 </style></head><body>
 <header>⚒️ AppForge<small>کارگاه ساخت اپ · one sample of every behaviour (B1, B2...) · nothing is sent anywhere, free</small></header>
+<div id="totest"><h2>🧪 منتظر امتحان · To test (<span id="totest-n">0</span>)</h2><div id="totest-l" class="roll"></div></div>
 
 <p class="fa what" style="font-size:14px">اینجا از هر رفتار دکمه‌ها و جعبه‌های اپ‌های ما فقط یک نمونه هست. هر کدام را امتحان کن؛ وقتی تأیید شد، کد استانداردش روی کارتش نوشته می‌شود و همهٔ اپ‌های ما همان را استفاده می‌کنند. جواب‌ها ساختگی‌اند (۳ ثانیه)، چیزی جایی فرستاده نمی‌شود.</p>
 
@@ -64,32 +70,32 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <button class="btn" id="b1"><span>▶ دکمهٔ فرمان · Command</span></button> <span id="b1s" class="what"></span></div>
 
 <!-- 2 -->
-<div class="s"><h2><span class="n">B2</span>ردیف تایپی · Type-and-send row</h2><div class="std"><b>AF-02</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B2</span>ردیف تایپی · Type-and-send row</h2><div class="std"><b>AF-02</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">یک کلمه می‌نویسی و Send می‌زنی. زیرش یک خط «در حال انجام» با ساعت و دکمهٔ قرمز Cancel می‌آید. Send آزاد می‌ماند تا مورد بعدی را بفرستی.</p>
 <p class="what">Type a word and press Send. A "working" line with a clock and a red Cancel comes under it. Send stays free for the next one.</p>
 <div class="row"><input id="i2" placeholder="e.g. hello"><button class="btn gr" id="b2">Send</button></div><div id="runs"></div></div>
 
 <!-- 3 -->
-<div class="s"><h2><span class="n">B3</span>دکمهٔ «همین‌جا باز می‌شود» · Opens right here</h2><div class="std"><b>AF-03</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B3</span>دکمهٔ «همین‌جا باز می‌شود» · Opens right here</h2><div class="std"><b>AF-03</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">چیزی نمی‌فرستد؛ متنی را همان‌جا زیر خودش باز و بسته می‌کند (مثلاً راهنما).</p>
 <p class="what">Sends nothing; opens and closes text right under it (for example a help text).</p>
 <button class="btn gy" id="b3">📖 متن · Text</button><div class="open" id="o3" hidden><b>Sample text:</b> this text opens and closes right here. <span class="fa" style="display:block">متن نمونه: این متن همین‌جا باز و بسته می‌شود.</span></div></div>
 
 <!-- 4 -->
-<div class="s"><h2><span class="n">B4</span>دکمهٔ لینک · Opens another page</h2><div class="std"><b>AF-04</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B4</span>دکمهٔ لینک · Opens another page</h2><div class="std"><b>AF-04</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">یک صفحهٔ دیگر را در پنجرهٔ جدا باز می‌کند. امتحان کن: وقتی با ✕ می‌بندی، برمی‌گردی اینجا یا کل برنامه بسته می‌شود؟</p>
 <p class="what">Opens another page in a new window. Try: when you close it with ✕, do you come back here or does the whole app close?</p>
 <a class="btn" href="page.html" target="_blank" style="text-decoration:none">↗ صفحهٔ دیگر · Other page</a></div>
 
 <!-- 5 -->
-<div class="s"><h2><span class="n">B5</span>نوار اطلاعات · Info bar</h2><div class="std"><b>AF-05</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B5</span>نوار اطلاعات · Info bar</h2><div class="std"><b>AF-05</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">نوار رنگی بزرگ: می‌زنی، زیرش یک جعبهٔ اسکرولی با اطلاعات همان‌جا باز می‌شود؛ هیچ پیامی نمی‌آید. دوباره بزنی بسته می‌شود. عدد قرمز روی آن یعنی چیز تازه.</p>
 <p class="what">A big colour bar: tap it and a scroll box with information opens right under it; no message is sent. Tap again to close. A red number = something new.</p>
 <button class="bar" id="b5" style="background:#7F5A00"><span>🟫 نوار نمونه · Sample bar</span><span id="b5a">▼</span></button>
 <div id="o5" hidden style="margin-top:8px"><p class="fa what" style="margin:0 0 6px">اطلاعات همین‌جا هست؛ هیچ پیامی فرستاده نمی‌شود. داخل جعبه را با انگشت بالا و پایین ببر.</p><div class="roll" id="r5"></div></div></div>
 
 <!-- 6 -->
-<div class="s"><h2><span class="n">B6</span>منوی بازشو ▼ · Drop-down</h2><div class="std"><b>AF-06</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B6</span>منوی بازشو ▼ · Drop-down</h2><div class="std"><b>AF-06</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">یک گروه دکمه را داخل خودش باز و بسته می‌کند.</p>
 <p class="what">Opens / closes a group of buttons inside it.</p>
 <details><summary><span>📂 منوی نمونه · Sample drop-down</span><span class="ch">▼</span></summary>
@@ -108,19 +114,19 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <div class="roll" id="r13"></div></div>
 
 <!-- 9 -->
-<div class="s"><h2><span class="n">B9</span>دکمه‌های انتخاب · Choice buttons</h2><div class="std"><b>AF-09</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B9</span>دکمه‌های انتخاب · Choice buttons</h2><div class="std"><b>AF-09</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">از چند گزینه یکی را انتخاب می‌کنی؛ گزینهٔ روشن بنفش است. این نمونه واقعاً رنگ همین صفحه را عوض می‌کند (روشن / تاریک).</p>
 <p class="what">Pick one of a few; the chosen one is purple. This sample really changes this page (light / dark).</p>
 <div class="ch3" id="c9"><button data-t="auto">🌗 Auto</button><button data-t="light">☀️ Light</button><button data-t="dark">🌙 Dark</button></div></div>
 
 <!-- 10 -->
-<div class="s"><h2><span class="n">B10</span>فهرست پیام‌ها · Message list</h2><div class="std"><b>AF-10</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B10</span>فهرست پیام‌ها · Message list</h2><div class="std"><b>AF-10</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">جواب‌ها اینجا می‌آیند، تازه‌ترین بالا. زیر هر کدام «Open the page» صفحهٔ کاملش را باز می‌کند (رفتار B4). B1، B2 و B6 اینجا جواب ساختگی می‌گذارند.</p>
 <p class="what">Answers come here, newest on top. "Open the page" opens its full page (behaviour B4). B1, B2 and B6 put their pretend answers here.</p>
 <div id="feed"><div class="msg"><b>ANSWER · جواب</b> · <span class="what">7:10 PM</span><br><a href="page.html" target="_blank">Open the page</a></div></div></div>
 
 <!-- 11 -->
-<div class="s"><h2><span class="n">B11</span>پنجرهٔ سؤال · Pop-up question</h2><div class="std"><b>AF-11</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B11</span>پنجرهٔ سؤال · Pop-up question</h2><div class="std"><b>AF-11</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">یک پنجرهٔ کوچک روی صفحه می‌آید: یا می‌پرسد «مطمئنی؟» (قبل از پاک کردن یا روشن و خاموش کردن)، یا می‌خواهد چیزی تایپ کنی (مثلاً یک اسم تازه).</p>
 <p class="what">A small box comes over the page: it asks "Are you sure?" (before delete or ON/OFF), or asks you to type something (like a new name).</p>
 <button class="btn" id="b11a">❓ مطمئنی؟ · Are you sure?</button> <button class="btn" id="b11b">✏️ تایپ · Type a name</button> <span id="b11s" class="what"></span></div>
@@ -130,13 +136,13 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <p class="fa what">تقویم استاندارد جدای خودش را دارد (STD-03) و از قانون «۳ خط» بقیهٔ جعبه‌ها پیروی نمی‌کند، چون ظاهرش بعداً عوض می‌شود.</p>
 <p class="what">The calendar has its own standard (STD-03), separate from the "3 lines" rule of the other boxes, because its look will change later.</p>
 
-<div class="s"><h2><span class="n">C1</span>جعبهٔ تقویم ۶ رویدادی · Calendar box, 6 events</h2><div class="std"><b>STD-03 · AF-12</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">C1</span>جعبهٔ تقویم ۶ رویدادی · Calendar box, 6 events</h2><div class="std"><b>STD-03 · AF-12</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">همیشه ۶ رویداد نشان می‌دهد؛ عنوان روز (تاریخ) خط اضافه است و حساب نمی‌شود. داخلش با انگشت بالا و پایین می‌رود. عنوان روز بالای جعبه می‌چسبد. «show all» همه را باز می‌کند، «show less» (وقتی باز است شناور) دوباره ۶ رویدادی‌اش می‌کند.</p>
 <p class="what">Always shows 6 events; a day title (the date) is an extra line and is not counted. Scrolls inside. The day title sticks to the top of the box. "show all" opens everything, "show less" (floating while open) makes it 6 events again.</p>
 <div class="cbox" id="cal1"></div></div>
 
 <!-- 8 (calendar line: part of the calendar section since 2026-12-07) -->
-<div class="s"><h2><span class="n">B8</span>تقویم · Calendar line</h2><div class="std"><b>AF-08</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress</small></div>
+<div class="s"><h2><span class="n">B8</span>تقویم · Calendar line</h2><div class="std"><b>AF-08</b> · <span class="pv tst">🧪 امتحان کن · TEST ME</span> <small>در دست تهیه · in progress</small></div>
 <p class="fa what">هر رویداد یا یادآور یک خط کوتاه است که با زدن باز می‌شود و متن کامل را نشان می‌دهد؛ داخلش کلید 🔔 ON/OFF و دکمهٔ Delete است. هر دو قبل از انجام می‌پرسند «مطمئنی؟» (B11).</p>
 <p class="what">Each event or reminder is a short line; tap it to see the whole text, an ON/OFF switch and Delete. Both ask "Are you sure?" first (B11).</p>
 <div class="ev" id="e8"><div class="r"><span>6:00 PM</span><span>⏰</span><b>Test reminder · یادآور آزمایشی</b><span id="e8a">▼</span></div>
@@ -222,4 +228,10 @@ let t0='auto';try{t0=localStorage.getItem('af-theme')||'auto'}catch(x){}theme(t0
  ['Friday',[['','🇺🇸','Options expiry'],['⏰ 10:00 AM','','Test reminder · یادآور آزمایشی']]]];
  const el=document.getElementById('cal1');days.forEach(([d,evs],i)=>{el.insertAdjacentHTML('beforeend','<h3'+(i?'':' class="td"')+'>'+d+'</h3>');
   evs.forEach(([t,f,n])=>el.insertAdjacentHTML('beforeend','<div class="cl"><span style="min-width:72px">'+(t||'—')+'</span><span>'+f+'</span><b>'+n+'</b><span>🔔</span></div>'))});calBox(el)})();</script>
+<script>/* "To test" list: built from the cards that carry the orange TEST ME label; an approved card (green ✅) leaves it by itself */
+(function(){const L=document.getElementById('totest-l');let k=0;
+ document.querySelectorAll('.s .pv.tst').forEach(p=>{const c=p.closest('.s');c.id=c.id||('card'+(++k));const h=c.querySelector('h2');
+  const a=document.createElement('a');a.href='#'+c.id;const nb=h.querySelector('.n');a.textContent='🧪 '+(nb?nb.textContent+' · ':'')+h.textContent.slice(nb?nb.textContent.length:0)+' ›';
+  a.onclick=e=>{e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2000)};L.appendChild(a)});
+ document.getElementById('totest-n').textContent=L.children.length;window.dwRoll&&dwRoll(L);if(!L.children.length)document.getElementById('totest').hidden=true})();</script>
 </body></html>
