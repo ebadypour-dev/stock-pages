@@ -1,0 +1,17 @@
+{
+  "id": "/stock-pages/appforge/",
+  "name": "AppForge",
+  "short_name": "AppForge",
+  "description": "AppForge: the workshop of our apps. One sample of every behaviour (B1, B2 ...); approved ones become the standard every app uses.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1F2937",
+  "theme_color": "#1F2937",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
