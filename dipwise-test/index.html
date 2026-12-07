@@ -31,9 +31,11 @@ header small{display:block;font-weight:400;font-size:13px;opacity:.9}
 details{border:1px solid var(--bd);border-radius:12px}summary{list-style:none;padding:12px;font-weight:700;cursor:pointer;display:flex}
 summary::-webkit-details-marker{display:none}summary span:first-child{flex:1}details[open] .ch{transform:rotate(180deg)}
 details .in{padding:0 12px 12px;display:grid;gap:8px}
-.roll{overflow-y:auto;overscroll-behavior:auto;border:1px solid var(--bd);border-radius:10px;padding:0 8px}
-.roll div{padding:10px 2px;border-bottom:1px solid var(--bd)}
-.more{display:block;width:100%;font:inherit;font-weight:700;font-size:14px;margin-top:6px;padding:8px;border:0;border-radius:10px;background:var(--bg);color:#185FA5}
+/* 3-line scroll box: EXACTLY the DipWise code (STD-02 ROLL, the Wealthsimple box), copied from tools/dipwise_page.py */
+.rwrap{position:relative}.roll{padding-right:12px}.rtrack{position:absolute;top:0;bottom:0;right:0;width:6px;border-radius:3px;background:var(--bd)}.rtrack>div{position:absolute;left:0;right:0;border-radius:3px;background:#185FA5}.rtrack[hidden],.rfade[hidden]{display:none}.rfade{position:absolute;left:0;right:12px;bottom:0;height:38px;pointer-events:none;background:linear-gradient(transparent,var(--card))}.wsx .rmore{margin:4px 10px 10px;width:calc(100% - 20px)}
+.roll{position:relative;overflow-y:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.rmore{display:block;width:100%;font:inherit;font-size:14px;font-weight:700;margin:4px 0 0;padding:6px;border:0;border-radius:10px;background:var(--bg);color:#185FA5;cursor:pointer}.rmore[hidden]{display:none}.rmore.open{position:sticky;bottom:8px;z-index:3;box-shadow:0 -2px 10px rgba(0,0,0,.35)}
+.roll>div{padding:10px 2px;border-bottom:1px solid var(--bd)}
 .ev{border:1px solid var(--bd);border-left:6px solid #D4537E;border-radius:10px;padding:10px}
 .ev .r{display:flex;gap:8px;cursor:pointer}.ev .r b{flex:1}
 .sw{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:14px;padding:6px 14px;color:#fff;background:#1D9E75}.sw.off{background:#888}
@@ -88,7 +90,7 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <div class="s"><h2><span class="n">7</span>جعبهٔ ۳ خطی اسکرولی · 3-line scroll box</h2>
 <p class="fa what">فقط ۳ خط نشان می‌دهد و داخلش با انگشت بالا و پایین می‌رود (مثل چک‌لیست پیشنهادها و تقویم). «show all» همه را باز می‌کند، «show less» دوباره کوچکش می‌کند.</p>
 <p class="what">Shows 3 lines and scrolls inside (like the Suggestions checklist). "show all" opens everything, "show less" makes it small again.</p>
-<div class="roll" id="r7"></div><button class="more" id="m7"></button></div>
+<div class="roll" id="r7"></div></div>
 
 <!-- 8 -->
 <div class="s"><h2><span class="n">8</span>یک خط تقویم · A calendar line</h2>
@@ -130,13 +132,10 @@ $('b2').onclick=()=>{const v=$('i2').value.trim().toUpperCase();if(!v){alert('Ty
  const to=setTimeout(()=>{clearInterval(iv);d.remove();answer('REPORT · '+v)},3000);
  d.querySelector('.cx').onclick=()=>{clearTimeout(to);clearInterval(iv);d.remove()}};
 $('b3').onclick=()=>{$('o3').hidden=!$('o3').hidden};
-$('b5').onclick=()=>{$('o5').hidden=!$('o5').hidden;if(!$('o5').hidden){const r=$('r5');r.style.maxHeight=(r.children[3].offsetTop-r.offsetTop)+'px'}$('b5a').textContent=$('o5').hidden?'▼':'▲'};
+$('b5').onclick=()=>{$('o5').hidden=!$('o5').hidden;if(!$('o5').hidden)dwRoll($('r5'));$('b5a').textContent=$('o5').hidden?'▼':'▲'};
 // 7: the 3-line box, same look as STD-02 RULE 1
 for(let i=1;i<=8;i++)$('r5').insertAdjacentHTML('beforeend','<div>💡 Suggestion '+i+' · پیشنهاد '+i+'</div>');
-for(let i=1;i<=9;i++)$('r7').insertAdjacentHTML('beforeend','<div>☐ Line '+i+' · خط '+i+'</div>');
-let big=false;function fit7(){const r=$('r7'),c=r.children;r.style.overflowY=big?'visible':'auto';
- r.style.maxHeight=big?'none':(c[3].offsetTop-r.offsetTop)+'px';$('m7').textContent=big?'▲ کمتر · show less':'▼ همه · show all ('+c.length+')'}
-$('m7').onclick=()=>{big=!big;fit7()};
+for(let i=1;i<=30;i++)$('r7').insertAdjacentHTML('beforeend','<div>☐ Line '+i+' · خط '+i+'</div>');
 $('e8').querySelector('.r').onclick=()=>{$('e8m').hidden=!$('e8m').hidden;$('e8a').textContent=$('e8m').hidden?'▼':'▲'};
 $('sw8').onclick=()=>{const on=$('sw8').classList.contains('off');if(!confirm((on?'Turn ON':'Turn OFF')+' this reminder?'))return;
  $('sw8').classList.toggle('off',!on);$('sw8').textContent=on?'🔔 ON':'🔕 OFF'};
@@ -146,6 +145,29 @@ function theme(t){let d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-sche
  try{localStorage.setItem('dwt-theme',t)}catch(x){}}
 document.querySelectorAll('#c9 button').forEach(b=>b.onclick=()=>theme(b.dataset.t));
 let t0='auto';try{t0=localStorage.getItem('dwt-theme')||'auto'}catch(x){}theme(t0);
-requestAnimationFrame(fit7);
+
 </script>
+<script>/* the shared DipWise ROLL code, unchanged */(function(){function fit(el){const b=el._rb;el.style.maxHeight='';const its=[...el.querySelectorAll(':scope>*:not(script):not(style),:scope>.grid>*')]
+ .filter(x=>!x.classList.contains('grid')&&x.offsetParent!==null);const tops=[...new Set(its.map(x=>x.offsetTop))].sort((p,q)=>p-q);
+ /* fix 2026-12-05 (his report): after "show all" a finger in the MIDDLE of the box could not move the page (only the side could):
+    the open box was still a scroll area that kept the finger. Open = a normal part of the page; 3 lines = scroll area again. */
+ el.style.overflowY=el._big?'visible':'';b.classList.toggle('open',!!el._big);
+ b.hidden=tops.length<=3;if(b.hidden)return;if(el._big){el.style.maxHeight='none';b.textContent='▲ کمتر · show less';return}/* open = everything shown, no inner scroll */
+ el.style.maxHeight=(tops[3]-4)+'px';b.textContent='▼ همه · show all ('+tops.length+')'}
+ // his yes 2026-12-03: a thin bar on the right shows where you are, and the bottom fades while more is below (so he sees it scrolls)
+ function bar(el){const w=el._rw;if(!w)return;const t=w.querySelector('.rtrack'),th=t.firstChild,f=w.querySelector('.rfade');
+  const more=el.scrollHeight>el.clientHeight+2;t.hidden=!more;f.hidden=!more||el.scrollTop+el.clientHeight>=el.scrollHeight-4;if(!more)return;
+  const h=Math.max(24,el.clientHeight*el.clientHeight/el.scrollHeight);th.style.height=h+'px';
+  th.style.top=((el.clientHeight-h)*el.scrollTop/(el.scrollHeight-el.clientHeight))+'px'}
+ function setup(el){const b=document.createElement('button');b.className='rmore';b.hidden=true;el._rb=b;
+  const w=document.createElement('div');w.className='rwrap';el.before(w);w.appendChild(el);
+  w.insertAdjacentHTML('beforeend','<div class="rtrack" hidden><div></div></div><div class="rfade" hidden></div>');el._rw=w;w.after(b);
+  el.addEventListener('scroll',()=>bar(el),{passive:true});
+  b.onclick=e=>{e.stopPropagation();el._big=!el._big;fit(el);if(!el._big){el.scrollTop=0;w.scrollIntoView({block:'nearest',behavior:'smooth'})}bar(el)};
+  const d=el.closest('details');if(d)d.addEventListener('toggle',()=>{if(!d.open){el._big=false;el.scrollTop=0}fit(el);bar(el)});/* closed and opened again = 3 lines again (his ask 12-03) */fit(el);bar(el)}
+ document.querySelectorAll('.roll').forEach(el=>{if(!el._rb)setup(el)});
+ // 2026-12-05: a box filled LATER (e.g. the ✅ Suggestions checklist, loaded when tapped) calls dwRoll(box) after drawing
+ window.dwRoll=el=>{if(!el._rb)setup(el);else{fit(el);bar(el)}};
+ addEventListener('resize',()=>document.querySelectorAll('.roll').forEach(el=>{fit(el);bar(el)}))})();</script>
+<script>dwRoll(document.getElementById('r7'))</script>
 </body></html>
