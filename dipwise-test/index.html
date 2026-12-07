@@ -42,58 +42,59 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 .ch3{display:flex;gap:6px}.ch3 button{flex:1;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
 .ch3 button.on{background:#7F77DD;color:#fff;border-color:#7F77DD}
 .msg{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg)}.msg a{color:#185FA5;font-weight:700}
-.ok{color:#1D9E75;font-weight:700}.bad{color:#E24B4A;font-weight:700}
+.ok{color:#1D9E75;font-weight:700}
+.std{font-size:13px;margin:2px 0 6px;padding:3px 8px;border-radius:8px;background:var(--bg);display:inline-block}.std.ok{background:#1D9E7522}.bad{color:#E24B4A;font-weight:700}
 </style></head><body>
-<header>🧪 DipWise Test<small>یک نمونه از هر نوع دکمه · one sample of every kind of button · nothing is sent to the robot, free</small></header>
+<header>🧪 DipWise Test<small>یک نمونه از هر رفتار (B1, B2...) · one sample of every behaviour · nothing is sent to the robot, free</small></header>
 
 <p class="fa what" style="font-size:14px">اینجا هر نوع دکمه‌ای که الان در DipWise هست فقط یک بار آمده. هر کدام را امتحان کن و بگو کدام رفتار را دوست داری، تا یک استاندارد بسازیم که همه‌جا مثل یک اپلیکیشن واقعی کار کند. جواب‌ها ساختگی‌اند (۳ ثانیه)، چیزی برای ربات فرستاده نمی‌شود.</p>
 
 <!-- 1 -->
-<div class="s"><h2><span class="n">1</span>دکمهٔ فرمان · Command button</h2>
+<div class="s"><h2><span class="n">B1</span>دکمهٔ فرمان · Command button</h2><div class="std ok">✔ استاندارد · Standard: <b>STD-02 RULE 2</b></div>
 <p class="fa what">به ربات کاری می‌دهد (مثل update now یا usage details). می‌چرخد و ساعت می‌شمارد، وقتی جواب آمد ✓ سبز می‌گیرد، و جواب در «پیام‌های امروز» می‌آید.</p>
 <p class="what">Gives the robot a job (like update now). It turns with a clock; when the answer comes it stops with a green ✓.</p>
-<button class="btn" id="b1"><span>🔄 update now</span></button> <span id="b1s" class="what"></span></div>
+<button class="btn" id="b1"><span>▶ دکمهٔ فرمان · Command</span></button> <span id="b1s" class="what"></span></div>
 
 <!-- 2 -->
-<div class="s"><h2><span class="n">2</span>ردیف تایپی · Type-and-send row</h2>
+<div class="s"><h2><span class="n">B2</span>ردیف تایپی · Type-and-send row</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">اسم سهم را می‌نویسی و Send می‌زنی (مثل report یا deep check). زیرش یک خط «در حال چک» با ساعت و دکمهٔ قرمز Cancel می‌آید. Send آزاد می‌ماند تا سهم بعدی را بفرستی.</p>
 <p class="what">Type a stock and press Send (like report / deep check). A "Checking" line with a clock and a red Cancel comes under it.</p>
 <div class="row"><input id="i2" placeholder="e.g. NVDA"><button class="btn gr" id="b2">Send</button></div><div id="runs"></div></div>
 
 <!-- 3 -->
-<div class="s"><h2><span class="n">3</span>دکمهٔ «همین‌جا باز می‌شود» · Opens right here</h2>
+<div class="s"><h2><span class="n">B3</span>دکمهٔ «همین‌جا باز می‌شود» · Opens right here</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">چیزی برای ربات نمی‌فرستد؛ متنی را همان‌جا زیر خودش باز و بسته می‌کند (مثل help و robot manual).</p>
 <p class="what">Sends nothing; opens and closes text right under it (like help, robot manual).</p>
-<button class="btn gy" id="b3">❓ help</button><div class="open" id="o3" hidden><b>Help (sample):</b> press a button, the answer comes in today's messages. <span class="fa" style="display:block">راهنما (نمونه): دکمه را بزن، جواب در پیام‌های امروز می‌آید.</span></div></div>
+<button class="btn gy" id="b3">📖 متن · Text</button><div class="open" id="o3" hidden><b>Sample text:</b> this text opens and closes right here. <span class="fa" style="display:block">متن نمونه: این متن همین‌جا باز و بسته می‌شود.</span></div></div>
 
 <!-- 4 -->
-<div class="s"><h2><span class="n">4</span>دکمهٔ لینک · Opens another page</h2>
+<div class="s"><h2><span class="n">B4</span>دکمهٔ لینک · Opens another page</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">یک صفحهٔ دیگر را در پنجرهٔ جدا باز می‌کند (مثل Profit، Reports، Archive و «Open the page» زیر هر پیام). امتحان کن: وقتی با ✕ می‌بندی، برمی‌گردی اینجا یا کل برنامه بسته می‌شود؟</p>
 <p class="what">Opens another page in a new window (like Profit, Reports, Archive). Try: when you close it with ✕, do you come back here or does the whole app close?</p>
-<a class="btn" href="page.html" target="_blank" style="text-decoration:none">💰 Profit (sample) ↗</a></div>
+<a class="btn" href="page.html" target="_blank" style="text-decoration:none">↗ صفحهٔ دیگر · Other page</a></div>
 
 <!-- 5 -->
-<div class="s"><h2><span class="n">5</span>نوار رنگی بزرگ · Big colour bar</h2>
+<div class="s"><h2><span class="n">B5</span>نوار رنگی بزرگ · Big colour bar</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">می‌زنی، زیرش یک جعبهٔ اسکرولی با اطلاعات همان‌جا باز می‌شود؛ هیچ پیامی برایت نمی‌آید. یک جعبه را زیر خودش باز و بسته می‌کند (مثل 📅 تقویم، 💡 پیشنهادها، 📋 پیام‌های امروز، market news). عدد قرمز روی آن یعنی چیز تازه.</p>
 <p class="what">Opens / closes a box under it (like Calendar, Bot suggestions, today's messages). A red number = something new.</p>
-<button class="bar" id="b5" style="background:#7F5A00"><span>💡 Bot suggestions (sample)</span><span id="b5a">▼</span></button>
+<button class="bar" id="b5" style="background:#7F5A00"><span>🟫 نوار نمونه · Sample bar</span><span id="b5a">▼</span></button>
 <div id="o5" hidden style="margin-top:8px"><p class="fa what" style="margin:0 0 6px">اطلاعات همین‌جا هست؛ هیچ پیامی فرستاده نمی‌شود. داخل جعبه را با انگشت بالا و پایین ببر.</p><div class="roll" id="r5"></div></div></div>
 
 <!-- 6 -->
-<div class="s"><h2><span class="n">6</span>منوی بازشو ▼ · Drop-down</h2>
+<div class="s"><h2><span class="n">B6</span>منوی بازشو ▼ · Drop-down</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">یک گروه دکمه را داخل خودش باز و بسته می‌کند (مثل 💰 Wealthsimple و بخش‌های List 1).</p>
 <p class="what">Opens / closes a group of buttons inside it (like Wealthsimple, the List 1 parts).</p>
 <details><summary><span>📂 منوی نمونه · Sample drop-down</span><span class="ch">▼</span></summary>
 <div class="in"><button class="btn" data-fake="sample a">دکمهٔ الف · Button A</button><button class="btn" data-fake="sample b">دکمهٔ ب · Button B</button></div></details></div>
 
 <!-- 7 -->
-<div class="s"><h2><span class="n">7</span>جعبهٔ ۳ خطی اسکرولی · 3-line scroll box</h2>
+<div class="s"><h2><span class="n">B7</span>جعبهٔ ۳ خطی اسکرولی · 3-line scroll box</h2><div class="std ok">✔ استاندارد · Standard: <b>STD-02 RULE 1</b></div>
 <p class="fa what">فقط ۳ خط نشان می‌دهد و داخلش با انگشت بالا و پایین می‌رود (مثل چک‌لیست پیشنهادها و تقویم). «show all» همه را باز می‌کند، «show less» دوباره کوچکش می‌کند.</p>
 <p class="what">Shows 3 lines and scrolls inside (like the Suggestions checklist). "show all" opens everything, "show less" makes it small again.</p>
 <div class="roll" id="r7"></div></div>
 
 <!-- 8 -->
-<div class="s"><h2><span class="n">8</span>یک خط تقویم · A calendar line</h2>
+<div class="s"><h2><span class="n">B8</span>یک خط تقویم · A calendar line</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">یک خط کوتاه که با زدن باز می‌شود؛ داخلش کلید 🔔 ON/OFF و دکمهٔ Delete است. هر دو قبل از انجام می‌پرسند «مطمئنی؟».</p>
 <p class="what">A short line that opens when tapped; inside: an ON/OFF switch and Delete. Both ask "Are you sure?" first.</p>
 <div class="ev" id="e8"><div class="r"><span>6:00 PM</span><span>⏰</span><b>Test reminder · یادآور آزمایشی</b><span id="e8a">▼</span></div>
@@ -101,19 +102,22 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <div style="display:flex;gap:8px;margin-top:8px"><button class="sw" id="sw8">🔔 ON</button><button class="btn rd" id="d8" style="padding:6px 12px">🗑 Delete</button></div></div></div></div>
 
 <!-- 9 -->
-<div class="s"><h2><span class="n">9</span>دکمه‌های انتخاب · Choice buttons</h2>
+<div class="s"><h2><span class="n">B9</span>دکمه‌های انتخاب · Choice buttons</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">از چند گزینه یکی را انتخاب می‌کنی؛ گزینهٔ روشن بنفش است (مثل 🌙 Look: Auto / Light / Dark). این نمونه واقعاً رنگ همین صفحه را عوض می‌کند.</p>
 <p class="what">Pick one of a few; the chosen one is purple (like 🌙 Look). This sample really changes this page.</p>
 <div class="ch3" id="c9"><button data-t="auto">🌗 Auto</button><button data-t="light">☀️ Light</button><button data-t="dark">🌙 Dark</button></div></div>
 
 <!-- 10 -->
-<div class="s"><h2><span class="n">10</span>پیام جواب · An answer message</h2>
+<div class="s"><h2><span class="n">B10</span>پیام جواب · An answer message</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
 <p class="fa what">جوابی که ربات می‌فرستد و در «📋 پیام‌های امروز» می‌آید. زیرش «Open the page» صفحهٔ کامل را باز می‌کند (همان رفتار شمارهٔ ۴). دکمه‌های ۱، ۲ و ۶ اینجا جواب ساختگی می‌گذارند.</p>
 <p class="what">An answer from the robot, as in today's messages. "Open the page" opens its full page (same as number 4). Buttons 1, 2 and 6 put their pretend answers here.</p>
-<div id="feed"><div class="msg"><b>UPDATED</b> · <span class="what">7:10 PM</span><br><a href="page.html" target="_blank">Open the page</a></div></div></div>
+<div id="feed"><div class="msg"><b>ANSWER · جواب</b> · <span class="what">7:10 PM</span><br><a href="page.html" target="_blank">Open the page</a></div></div></div>
 
-<p class="fa what">هم‌چنین در DipWise دو پنجرهٔ کوچک مرورگر هست: «مطمئنی؟» (مثل شمارهٔ ۸) و پنجرهٔ تایپ اسم تازه برای لیست. این‌ها همان رفتار شمارهٔ ۸ را دارند.</p>
-<p class="what">DipWise also has two small browser boxes: "Are you sure?" (as in number 8) and a box to type a new list name. They behave like number 8.</p>
+<!-- 11 -->
+<div class="s"><h2><span class="n">B11</span>پنجرهٔ سؤال · Pop-up question</h2><div class="std">☐ استاندارد · Standard: هنوز نه · not yet</div>
+<p class="fa what">یک پنجرهٔ کوچک مرورگر روی صفحه می‌آید: یا می‌پرسد «مطمئنی؟» (قبل از پاک کردن یا روشن و خاموش کردن، مثل B8)، یا می‌خواهد چیزی تایپ کنی (مثل اسم تازه برای لیست).</p>
+<p class="what">A small browser box comes over the page: it asks "Are you sure?" (before delete or ON/OFF, as in B8), or asks you to type something (like a new list name).</p>
+<button class="btn" id="b11a">❓ مطمئنی؟ · Are you sure?</button> <button class="btn" id="b11b">✏️ تایپ · Type a name</button> <span id="b11s" class="what"></span></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -124,17 +128,17 @@ function cmd(b,word,title){if(b.dataset.busy)return;b.dataset.busy=1;const t0=Da
  b.insertAdjacentHTML('beforeend','<span class="spn"></span><span class="tm">0:00</span>');
  const iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);b.querySelector('.tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500);
  setTimeout(()=>{clearInterval(iv);b.innerHTML=lab+' <span>✓</span>';answer(title);setTimeout(()=>{b.innerHTML=lab;delete b.dataset.busy},4000)},3000)}
-$('b1').onclick=()=>cmd($('b1'),'update now','UPDATED');
+$('b1').onclick=()=>cmd($('b1'),'command','ANSWER · جواب');
 document.querySelectorAll('[data-fake]').forEach(b=>b.onclick=()=>cmd(b,b.dataset.fake,b.dataset.fake.toUpperCase()));
 $('b2').onclick=()=>{const v=$('i2').value.trim().toUpperCase();if(!v){alert('Type a stock first.');return}$('i2').value='';
  const d=document.createElement('div');d.className='run';d.innerHTML='<span class="spn"></span><span>در حال چک · Checking <b>'+v+'</b> · <span class="tm">0:00</span></span><button class="cx">✖ Cancel</button>';
  $('runs').appendChild(d);const t0=Date.now();const iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);d.querySelector('.tm').textContent='0:'+String(s).padStart(2,'0')},500);
- const to=setTimeout(()=>{clearInterval(iv);d.remove();answer('REPORT · '+v)},3000);
+ const to=setTimeout(()=>{clearInterval(iv);d.remove();answer('ANSWER · '+v)},3000);
  d.querySelector('.cx').onclick=()=>{clearTimeout(to);clearInterval(iv);d.remove()}};
 $('b3').onclick=()=>{$('o3').hidden=!$('o3').hidden};
 $('b5').onclick=()=>{$('o5').hidden=!$('o5').hidden;if(!$('o5').hidden)dwRoll($('r5'));$('b5a').textContent=$('o5').hidden?'▼':'▲'};
 // 7: the 3-line box, same look as STD-02 RULE 1
-for(let i=1;i<=8;i++)$('r5').insertAdjacentHTML('beforeend','<div>💡 Suggestion '+i+' · پیشنهاد '+i+'</div>');
+for(let i=1;i<=8;i++)$('r5').insertAdjacentHTML('beforeend','<div>Line '+i+' · خط '+i+'</div>');
 for(let i=1;i<=30;i++)$('r7').insertAdjacentHTML('beforeend','<div>☐ Line '+i+' · خط '+i+'</div>');
 $('e8').querySelector('.r').onclick=()=>{$('e8m').hidden=!$('e8m').hidden;$('e8a').textContent=$('e8m').hidden?'▼':'▲'};
 $('sw8').onclick=()=>{const on=$('sw8').classList.contains('off');if(!confirm((on?'Turn ON':'Turn OFF')+' this reminder?'))return;
@@ -144,6 +148,8 @@ function theme(t){let d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-sche
  document.documentElement.setAttribute('data-theme',d?'dark':'light');document.querySelectorAll('#c9 button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  try{localStorage.setItem('dwt-theme',t)}catch(x){}}
 document.querySelectorAll('#c9 button').forEach(b=>b.onclick=()=>theme(b.dataset.t));
+$('b11a').onclick=()=>{$('b11s').textContent=confirm('Are you sure? · مطمئنی؟')?'✔ yes':'✖ no'};
+$('b11b').onclick=()=>{const v=prompt('New name · اسم تازه:','Sample');$('b11s').textContent=v===null?'✖ cancelled':'✔ '+v};
 let t0='auto';try{t0=localStorage.getItem('dwt-theme')||'auto'}catch(x){}theme(t0);
 
 </script>
