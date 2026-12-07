@@ -102,7 +102,7 @@ details .in{padding:0 12px 12px;display:grid;gap:8px}
 <div class="roll" id="r7"></div></div>
 
 <!-- 13 -->
-<div class="s"><h2><span class="n">B13</span>جعبهٔ اسکرولی با عنوان · Scroll box with title lines</h2><div class="std"><b>AF-13</b> · <span class="pv no">&nbsp;</span> <small>در دست تهیه · in progress (STD-02 RULE 1b)</small></div>
+<div class="s"><h2><span class="n">B13</span>جعبهٔ اسکرولی با عنوان · Scroll box with title lines</h2><div class="std"><b>AF-13</b> · <span class="pv">✅ STANDARD · استاندارد</span> <small>(STD-02 RULE 1b)</small></div>
 <p class="fa what">مثل B7، ولی خط عنوان (مثلاً تاریخ یک روز) خط اضافه است و حساب نمی‌شود: همیشه ۳ مورد واقعی دیده می‌شود، هر چند تا عنوان هم که بینشان باشد.</p>
 <p class="what">Like B7, but a title line (e.g. a day's date) is an extra line and is not counted: 3 real items always show, however many titles are between them.</p>
 <div class="roll" id="r13"></div></div>
@@ -180,13 +180,13 @@ $('b11b').onclick=()=>{const v=prompt('New name · اسم تازه:','Sample');$
 let t0='auto';try{t0=localStorage.getItem('af-theme')||'auto'}catch(x){}theme(t0);
 
 </script>
-<script>/* B7 = STD-02 RULE 1, the approved code, unchanged */(function(){function fit(el){const b=el._rb;el.style.maxHeight='';const its=[...el.querySelectorAll(':scope>*:not(script):not(style),:scope>.grid>*')]
- .filter(x=>!x.classList.contains('grid')&&!x.classList.contains('hd')&&x.offsetParent!==null);/* his order 2026-12-07: a title line (.hd, e.g. a date) is EXTRA: 3 real items always show */const tops=[...new Set(its.map(x=>x.offsetTop))].sort((p,q)=>p-q);
+<script>/* B7 + B13 = STD-02 RULE 1 + 1b, the same code as the real DipWise */(function(){function fit(el){const b=el._rb;el.style.maxHeight='';const its=[...el.querySelectorAll(':scope>*:not(script):not(style),:scope>.grid>*')]
+ .filter(x=>!x.classList.contains('grid')&&!(x.classList.contains('hd')||/^H[1-6]$/.test(x.tagName))&&x.offsetParent!==null);/* his order 2026-12-07: a title line (.hd, e.g. a date) is EXTRA: 3 real items always show */const tops=[...new Set(its.map(x=>x.offsetTop))].sort((p,q)=>p-q);
  /* fix 2026-12-05 (his report): after "show all" a finger in the MIDDLE of the box could not move the page (only the side could):
     the open box was still a scroll area that kept the finger. Open = a normal part of the page; 3 lines = scroll area again. */
  el.style.overflowY=el._big?'visible':'';b.classList.toggle('open',!!el._big);
  b.hidden=tops.length<=3;if(b.hidden)return;if(el._big){el.style.maxHeight='none';b.textContent='▲ کمتر · show less';return}/* open = everything shown, no inner scroll */
- const c4=its.find(x=>x.offsetTop===tops[3]),ph=c4&&c4.previousElementSibling;el.style.maxHeight=((ph&&ph.classList.contains('hd')?ph.offsetTop:tops[3])-4)+'px';b.textContent='▼ همه · show all ('+tops.length+')'}
+ const c4=its.find(x=>x.offsetTop===tops[3]),ph=c4&&c4.previousElementSibling,x=ph;el.style.maxHeight=((ph&&(x.classList.contains('hd')||/^H[1-6]$/.test(x.tagName))?ph.offsetTop:tops[3])-4)+'px';b.textContent='▼ همه · show all ('+tops.length+')'}
  // his yes 2026-12-03: a thin bar on the right shows where you are, and the bottom fades while more is below (so he sees it scrolls)
  function bar(el){const w=el._rw;if(!w)return;const t=w.querySelector('.rtrack'),th=t.firstChild,f=w.querySelector('.rfade');
   const more=el.scrollHeight>el.clientHeight+2;t.hidden=!more;f.hidden=!more||el.scrollTop+el.clientHeight>=el.scrollHeight-4;if(!more)return;
