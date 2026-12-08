@@ -158,6 +158,7 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn lst" style="--c:#5F5E5A" data-l="parts" title="The 31 parts of the robot, one line each. Opens here, nothing is sent."><b>parts</b><small>The 31 parts, here on the page</small></button>
 <button class="btn lst" style="--c:#185FA5" data-l="manual" title="Robot manual: how the robot works inside (where it runs, when it does what, where the numbers come from). Opens here, nothing is sent."><b>📘 robot manual</b><small>راهنمای ربات · how the robot works inside</small></button>
 <button class="btn" id="upd-btn" style="--c:#0F6E56" data-w="update now" data-cost="" data-help="1" title="New Help / manual waiting · راهنمای تازه آماده است:
+• Calendar: ▲ show less now also closes an open event, so the box really goes back to 3 lines (Dec 8).
 • Card fill: second run with more answer room; a material company must give its revenue mix; a rewrite keeps the behaviour part (Dec 7).
 • Canadian bond-sensitive companies (ENB) measured with US and Canadian bonds (Dec 7).
 • Every company card completed by the robot; removed companies archived, restored on re-add (Dec 7).
@@ -2029,7 +2030,7 @@ FA: کل بازار امروز به شدت افت کرد: S&amp;P 500 منفی �
   const w=document.createElement('div');w.className='rwrap';el.before(w);w.appendChild(el);
   w.insertAdjacentHTML('beforeend','<div class="rtrack" hidden><div></div></div><div class="rfade" hidden></div>');el._rw=w;w.after(b);
   el.addEventListener('scroll',()=>bar(el),{passive:true});
-  b.onclick=e=>{e.stopPropagation();el._big=!el._big;fit(el);if(!el._big){el.scrollTop=0;w.scrollIntoView({block:'nearest',behavior:'smooth'})}bar(el)};
+  b.onclick=e=>{e.stopPropagation();el._big=!el._big;if(!el._big&&el._onLess)el._onLess();/* fix 2026-12-08 (his report): show less must also close open items inside (e.g. an open calendar event), else nothing shrinks */fit(el);if(!el._big){el.scrollTop=0;w.scrollIntoView({block:'nearest',behavior:'smooth'})}bar(el)};
   const d=el.closest('details');if(d)d.addEventListener('toggle',()=>{if(!d.open){el._big=false;el.scrollTop=0}fit(el);bar(el)});/* closed and opened again = 3 lines again (his ask 12-03) */fit(el);bar(el)}
  document.querySelectorAll('.roll').forEach(el=>{if(!el._rb)setup(el)});
  // 2026-12-05: a box filled LATER (e.g. the ✅ Suggestions checklist, loaded when tapped) calls dwRoll(box) after drawing
@@ -2469,6 +2470,7 @@ function cList(top){const L=document.getElementById('cal-list'),keep=top?0:L.scr
   const nice=new Date(e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   h.textContent=(day===t0?'Today, ':day===t1?'Tomorrow, ':'')+nice;if(day===t0)h.className='td';L.appendChild(h)}
   L.appendChild(cCard(e))});
+ L._onLess=()=>{COPEN.clear();L.querySelectorAll('.more').forEach(m=>m.hidden=true);L.querySelectorAll('.row .ar').forEach(a=>a.textContent='▼')};   // 2026-12-08 (his report): ▲ show less closes the open events too
  L.scrollTop=keep;window.dwRoll&&dwRoll(L);   // 2026-12-06 (his order): the ONE shared 3-line box code (STD-02 ROLL), no own copy
  document.getElementById('cal-ft').textContent='Updated by the robot: '+((CPUB&&CPUB.updated)||'never').replace('T',' ')+(CPRIV&&CPRIV.at?' · your switches: '+new Date(CPRIV.at*1000).toLocaleString():'')+' · scroll inside the box';document.getElementById('cal-ft').insertAdjacentHTML('beforeend',dwFreshTag('cal'))}
 function cDraw(){cList()}
@@ -2626,7 +2628,7 @@ padding:12px 18px 14px;box-shadow:0 -4px 16px rgba(0,0,0,.25);font-size:15px}#up
 #upd .lt{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}</style>
 <div id="upd" hidden><b>🆕 New DipWise update ready · نسخهٔ تازه آماده است</b><div class="mu" id="upd-at"></div><ul id="upd-new"></ul>
 <div class="r"><button class="rl" id="upd-go">🔄 Reload · بارگذاری دوباره</button><button class="lt" id="upd-x">Later</button></div></div>
-<script>(function(){const V="9386622df5ea";let later=null;const box=document.getElementById('upd');
+<script>(function(){const V="4d7a711c8383";let later=null;const box=document.getElementById('upd');
 async function chk(){try{const j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
  dwUpd.at=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});dwUpd.page=(j&&j.v&&j.v!==V)?j.v:null;dwUpdShow();
  if(!j||!j.v||j.v===V||j.v===later)return;
