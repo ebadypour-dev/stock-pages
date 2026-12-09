@@ -26,5 +26,12 @@
   "account": "TFSA",
   "profit": -5.0,
   "url": "https://ebadypour-dev.github.io/stock-pages/sold/53121634e021eedf256c.html"
+ },
+ {
+  "symbol": "TSX:AC",
+  "sold_at": "2026-12-09T11:07",
+  "account": "TFSA 60K",
+  "profit": 37.0000000000001,
+  "url": "https://ebadypour-dev.github.io/stock-pages/sold/faddd53290ca5953ce0a.html"
  }
 ]
