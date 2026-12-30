@@ -33,5 +33,12 @@
   "account": "TFSA 60K",
   "profit": 37.0000000000001,
   "url": "https://ebadypour-dev.github.io/stock-pages/sold/faddd53290ca5953ce0a.html"
+ },
+ {
+  "symbol": "NEO:SNOW",
+  "sold_at": "2026-12-30T09:52",
+  "account": "TFSA 20K",
+  "profit": 30.8,
+  "url": "https://ebadypour-dev.github.io/stock-pages/sold/3762b5e474800636eca5.html"
  }
 ]
