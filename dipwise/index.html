@@ -160,6 +160,7 @@ h3{font-size:14px;margin:16px 0 6px}
 <button class="btn lst" style="--c:#5F5E5A" data-l="parts" title="The 31 parts of the robot, one line each. Opens here, nothing is sent."><b>parts</b><small>The 31 parts, here on the page</small></button>
 <button class="btn lst" style="--c:#185FA5" data-l="manual" title="Robot manual: how the robot works inside (where it runs, when it does what, where the numbers come from). Opens here, nothing is sent."><b>📘 robot manual</b><small>راهنمای ربات · how the robot works inside</small></button>
 <button class="btn" id="upd-btn" style="--c:#0F6E56" data-w="update now" data-cost="" data-help="1" title="New Help / manual waiting · راهنمای تازه آماده است:
+• Earnings: two messages now. Minutes after the report: the numbers and the time of the conference call. Soon after the call ends: everything, with a conclusion.
 • DipWise Pro: Settings › Stock switches: every List 1 stock on one page with its two switches, Earnings and Good to buy. Good to buy off now also saves the 8:00 news check for that stock.
 • My bot&#x27;s book (English and Farsi): the newest rules are in it: &quot;Why / What to do&quot; beside each number (7.5), market holidays, no live US price at 8:00, and the Strategy Lab page.
 • Bitcoin dropped page: the real Bitcoin&#x27;s live price is a box beside the FBTC box on top; a tap opens Yahoo Finance.
@@ -1434,11 +1435,11 @@ function cExplain(e){let ex=EX[e.type];
  if(e.kind==='earnings')ex={en:['An earnings report: the company tells its profit (EPS = earnings per share) and sales for the last 3 months, and often a forecast ("guidance").',
   (e.slot==='after'?'It comes AFTER the close, so the big move shows after-hours and at the next open.':e.slot==='before'?'It comes BEFORE the open, so the move shows at 9:30 AM.':'The time is not announced yet: the robot updates it as soon as the company says.')+' A conference call follows (about 30 minutes later), where managers explain the numbers.',
   'The market compares profit and sales with what analysts EXPECTED. A beat with a weak forecast can still drop the price; the forecast often matters more than the past quarter.',
-  'The robot sends the RESULT alert about 20 minutes after the report (free) and a second report after the call (about $0.04).'],
+  'The robot sends the RESULT minutes after the numbers are out, with the time of the call (free), and a second message with a conclusion after the call ends (about $0.04).'],
   fa:['گزارش سود: شرکت سود (EPS = سود هر سهم) و فروش ۳ ماه گذشته را اعلام می‌کند، و اغلب پیش‌بینی آینده («گایدنس»).',
   (e.slot==='after'?'بعد از بسته شدن بازار می‌آید، پس حرکت بزرگ بعد از ساعت بازار و در باز شدن روز بعد دیده می‌شود.':e.slot==='before'?'قبل از باز شدن بازار می‌آید، پس حرکت ساعت ۹:۳۰ دیده می‌شود.':'ساعتش هنوز اعلام نشده: ربات به محض اعلام شرکت آن را به‌روز می‌کند.')+' بعد از آن (حدود ۳۰ دقیقه بعد) کنفرانس تلفنی است که مدیران اعداد را توضیح می‌دهند.',
   'بازار سود و فروش را با انتظار تحلیلگران مقایسه می‌کند. نتیجه بهتر با پیش‌بینی ضعیف هم می‌تواند قیمت را پایین بیاورد؛ پیش‌بینی اغلب از فصل گذشته مهم‌تر است.',
-  'ربات حدود ۲۰ دقیقه بعد از گزارش هشدار نتیجه را می‌فرستد (رایگان) و بعد از کنفرانس یک گزارش دوم (حدود ۰٫۰۴ دلار).']};
+  'ربات چند دقیقه بعد از آمدن عددها نتیجه را با ساعت کنفرانس می‌فرستد (رایگان) و بعد از تمام شدن کنفرانس پیام دوم را با نتیجه‌گیری (حدود ۰٫۰۴ دلار).']};
  if(e.kind==='reminder'||!ex)return null;
  const L=['What it is','Why it matters','What to watch','On the day'],LF=['این چیست','چرا مهم است','به چه نگاه کنیم','در آن روز'];
  const mine=cMine(e),m=ex.mode&&HOT[ex.mode.replace('ca_','')];
@@ -1683,7 +1684,7 @@ padding:12px 18px 14px;box-shadow:0 -4px 16px rgba(0,0,0,.25);font-size:15px}#up
 #upd .lt{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}</style>
 <div id="upd" hidden><b>🆕 New DipWise update ready · نسخهٔ تازه آماده است</b><div class="mu" id="upd-at"></div><ul id="upd-new"></ul>
 <div class="r"><button class="rl" id="upd-go">🔄 Reload · بارگذاری دوباره</button><button class="lt" id="upd-x">Later</button></div></div>
-<script>(function(){const V="fdca58d982d9";let later=null;const box=document.getElementById('upd');
+<script>(function(){const V="25e7a31dfab1";let later=null;const box=document.getElementById('upd');
 async function chk(){try{const j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
  dwUpd.at=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});dwUpd.page=(j&&j.v&&j.v!==V)?j.v:null;dwUpdShow();
  if(!j||!j.v||j.v===V||j.v===later)return;
