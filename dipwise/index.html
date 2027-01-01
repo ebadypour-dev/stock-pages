@@ -204,6 +204,7 @@ h3{font-size:14px;margin:16px 0 6px}
 • DipWise Pro: a stock my bot found by itself (not on your list) now shows its company name and logo. The logo is saved by the bot the moment it suggests the stock. No AI, no cost.
 • New silent test from Jan 4 2027: a short-term buy after a 5-day market fall, sold at +4% or after 10 trading days, beside the stocks the bot did not choose and the whole market. It only writes results down. No message, no limit changed, no AI, no cost.
 • DipWise Pro: a stock my bot suggests adding now also says what the company does and which sector it is in, in a few lines, English and Farsi. From public facts. No AI, no cost.
+• Every page about one stock starts the same, with no boxes at the top: logo, company name, ticker, date and time, then the prices (the Canadian one too); tap a price = Yahoo Finance. The IF NOT SOLD page has it now too. No AI, no cost.
 • DipWise Pro: your buys and sells from Jan 1 to Sep 22 2026 are now in the app too (Heat map page, year view), from your own Wealthsimple file, locked. Holdings and averages are not changed. No message, no AI, no cost.
 • Five wrong lines fixed on your pages: a profit report says from which day it counts; a sale with an unknown buy price says &quot;profit ?&quot;, never 0.00; on a holiday Market news says the market is closed and names the day of the %; repeated and re-dated old headlines are left out; My holdings no longer says a US stock has no US listing. No AI cost.
 • DipWise Pro: the 7 sales and 15 buys between Sep 23 and Oct 26 2026 that the bot had missed are in the app too, locked. Holdings and averages are not changed. No message, no AI, no cost."><b>🔄 update now</b><small id="upd-sub">● update waiting: new Help</small><i class=free>free</i></button></div>
@@ -1699,7 +1700,7 @@ padding:12px 18px 14px;box-shadow:0 -4px 16px rgba(0,0,0,.25);font-size:15px}#up
 #upd .lt{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}</style>
 <div id="upd" hidden><b>🆕 New DipWise update ready · نسخهٔ تازه آماده است</b><div class="mu" id="upd-at"></div><ul id="upd-new"></ul>
 <div class="r"><button class="rl" id="upd-go">🔄 Reload · بارگذاری دوباره</button><button class="lt" id="upd-x">Later</button></div></div>
-<script>(function(){const V="b448e0b0723c";let later=null;const box=document.getElementById('upd');
+<script>(function(){const V="53fc09b2dde2";let later=null;const box=document.getElementById('upd');
 async function chk(){try{const j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
  dwUpd.at=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});dwUpd.page=(j&&j.v&&j.v!==V)?j.v:null;dwUpdShow();
  if(!j||!j.v||j.v===V||j.v===later)return;
